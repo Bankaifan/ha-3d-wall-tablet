@@ -36,9 +36,21 @@ Klick oben auf dieser Seite auf den grünen Knopf **Code**, dann auf **Download 
 1. Kopier `MY-HOME.template.de.md`, nenn die Kopie `MY-HOME.md`, öffne sie mit einem Texteditor (Rechtsklick, **Öffnen mit**, dann Editor unter Windows oder TextEdit auf dem Mac) und füll aus, was du weißt. Lücken sind in Ordnung, die KI fragt nach.
 2. Leg Grundrisse und Fotos dazu. [Was am meisten hilft](my-home/README.de.md).
 
-### 3. Geräte aus Home Assistant exportieren
+### 3. Der KI deine Geräte geben
 
-So kennt die KI die Namen deiner Lampen, Rollos und so weiter, ohne Zugriff auf dein System zu haben.
+Die KI braucht die Namen deiner Lampen, Rollos und so weiter. Es gibt zwei Wege, einer genügt.
+
+**Weg A: Deine KI ist schon über MCP mit Home Assistant verbunden**
+
+Dann musst du nichts exportieren. Häng einfach das hier an Nachricht 1 in Schritt 5 an:
+
+```
+Du bist über MCP mit meinem Home Assistant verbunden. Lies meine Geräte und Bereiche dort aus: Führ my-home/export.jinja als Template aus und speicher das Ergebnis als my-home/home-assistant.json. Nur lesen, nichts schalten und nichts ändern.
+```
+
+Ausprobiert ist das mit [ha-mcp](https://github.com/homeassistant-ai/ha-mcp). Andere MCP-Server können weniger: Der in Home Assistant eingebaute zeigt nur Geräte, die du für Sprachassistenten freigegeben hast. Sagt die KI, dass sie das Template nicht ausführen kann, oder fehlen Geräte, nimm Weg B. Auch wenn dir MCP nichts sagt, nimm Weg B.
+
+**Weg B: von Hand exportieren,** die KI bekommt keinen Zugriff auf dein System
 
 1. Öffne die Datei `export.jinja` aus dem Ordner `my-home` genauso mit dem Texteditor, markier alles und kopier es.
 2. Geh in Home Assistant auf **Einstellungen → Werkzeuge → Template** (in älteren Versionen „Entwicklerwerkzeuge“). [Direkt öffnen](https://my.home-assistant.io/redirect/developer_template/).
@@ -110,7 +122,7 @@ Hilf mir Schritt für Schritt, das in Home Assistant einzubauen. Leg ein neues D
 
 ### 6. In Home Assistant einbauen
 
-Die KI führt dich durch. Wenn du es lieber selbst machst:
+Die KI führt dich durch. Ist sie über MCP verbunden, kann sie je nach Server einen Teil selbst erledigen. Sie sagt dir, was für dich übrig bleibt, meistens das Kopieren der Bilddateien. Wenn du lieber alles selbst machst:
 
 1. Kopier den Ordner `house/ha/config/www/hausmodell` in den Ordner `www` deiner Home-Assistant-Konfiguration, sodass es dort `config/www/hausmodell/karte.js` gibt. Am einfachsten geht das mit der App „Samba share“ (Netzlaufwerk) oder „Studio Code Server“ (im Browser). Du installierst sie in Home Assistant unter **Einstellungen → Apps**, früher hießen sie Add-ons. Fehlt dieser Menüpunkt, frag die KI nach dem Weg für deine Installation. Gab es noch keinen Ordner `www`, leg ihn an und starte Home Assistant neu.
 2. Geh auf **Einstellungen → Dashboards → drei Punkte oben rechts → Ressourcen**. [Direkt öffnen](https://my.home-assistant.io/redirect/lovelace_resources/). Füg eine Ressource vom Typ **JavaScript-Modul** hinzu. Die Adresse steht in `house/ha/config/dashboard.json` hinter `url`, samt dem Teil nach dem Fragezeichen. Lade die Seite danach einmal neu.

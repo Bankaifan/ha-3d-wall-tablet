@@ -36,9 +36,21 @@ Open the folder `my-home` and put everything about your house in there:
 1. Copy `MY-HOME.template.md`, name the copy `MY-HOME.md`, open it with a text editor (right-click, **Open with**, then Notepad on Windows or TextEdit on a Mac) and fill in what you know. Gaps are fine, the AI asks.
 2. Add the floor plans and photos. [What helps most](my-home/README.md).
 
-### 3. Export your devices from Home Assistant
+### 3. Give the AI your devices
 
-This gives the AI the names of your lamps, blinds and so on, without access to your system.
+The AI needs the names of your lamps, blinds and so on. There are two ways, one is enough.
+
+**Way A: your AI is already connected to Home Assistant through MCP**
+
+Then there's nothing to export. Just add this to message 1 in step 5:
+
+```
+You are connected to my Home Assistant through MCP. Read my devices and areas from there, run my-home/export.jinja as a template and save the result as my-home/home-assistant.json. Only read, don't switch or change anything.
+```
+
+This was tried with [ha-mcp](https://github.com/homeassistant-ai/ha-mcp). Other MCP servers can do less: the one built into Home Assistant only shows the devices you have exposed to voice assistants. If the AI says it can't run the template or devices are missing, use way B. If you don't know what MCP is, use way B as well.
+
+**Way B: export by hand,** the AI gets no access to your system
 
 1. Open the file `export.jinja` in the folder `my-home` with the text editor in the same way, select everything and copy it.
 2. In Home Assistant go to **Settings → Tools → Template** ("Developer tools" in older versions). [Open it directly](https://my.home-assistant.io/redirect/developer_template/).
@@ -110,7 +122,7 @@ Help me put this into Home Assistant, step by step. Create a new dashboard, don'
 
 ### 6. Put it into Home Assistant
 
-The AI guides you through this. If you'd rather do it yourself:
+The AI guides you through this. If it is connected through MCP, it can do parts of it itself, depending on the server. It will tell you what's left for you, usually copying the picture files. If you'd rather do it all yourself:
 
 1. Copy the folder `house/ha/config/www/hausmodell` into the folder `www` of your Home Assistant configuration, so that you get `config/www/hausmodell/karte.js`. The easiest way is the app "Samba share" (network drive) or "Studio Code Server" (in the browser). You install them in Home Assistant under **Settings → Apps**, they used to be called add-ons. If that menu item is missing, ask the AI how to do it on your installation. If there was no `www` folder yet, create it and restart Home Assistant.
 2. Go to **Settings → Dashboards → three dots at the top right → Resources**. [Open it directly](https://my.home-assistant.io/redirect/lovelace_resources/). Add a resource of type **JavaScript module**. The address is in `house/ha/config/dashboard.json` behind `url`, including the part after the question mark. Then reload the page once.
