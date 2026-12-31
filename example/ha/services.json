@@ -1,0 +1,34 @@
+{
+ "light": [
+  "turn_on",
+  "turn_off",
+  "toggle"
+ ],
+ "cover": [
+  "open_cover",
+  "close_cover",
+  "stop_cover",
+  "set_cover_position{position:0-100}"
+ ],
+ "lock": [
+  "lock",
+  "unlock"
+ ],
+ "switch": [
+  "turn_on",
+  "turn_off",
+  "toggle"
+ ],
+ "input_boolean": [
+  "turn_on",
+  "turn_off",
+  "toggle"
+ ],
+ "vacuum": [
+  "start",
+  "pause",
+  "stop",
+  "return_to_base",
+  "clean_area{cleaning_area_id:[Bereich]}"
+ ]
+}

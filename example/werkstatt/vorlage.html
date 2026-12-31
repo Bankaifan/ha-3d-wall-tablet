@@ -1,0 +1,150 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
+<style>
+:root{--g:#14181b;--f:#1f262a;--t:#eceeed;--l:#a3adb0;--a:#f0c26c;--w:#ef8a75;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--g);color:var(--t);font:16px/1.45 system-ui,sans-serif;height:100dvh;display:grid;grid-template-columns:1fr 360px}
+main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px}.leiste{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--f);border:1px solid #ffffff1f;border-radius:8px;padding:8px 12px;min-height:44px}button{cursor:pointer}button[aria-pressed=true],.haupt{background:var(--a);color:#1b1608;border-color:transparent}button:disabled{opacity:.4;cursor:default}
+svg{flex:1;min-height:0;width:100%;touch-action:none;user-select:none}aside{border-left:1px solid #ffffff1a;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:16px}h2{font-size:18px;margin:0 0 8px}label{display:block;color:var(--l);font-size:14px;margin-top:8px}label>*{display:block;width:100%;margin-top:2px;color:var(--t);font-size:16px}
+.liste{display:flex;flex-direction:column;gap:6px}.liste button{text-align:left}.warn{color:var(--w)}.leise{color:var(--l);font-size:14px}textarea{width:100%;min-height:90px}#aus{min-height:140px;font:12px/1.4 ui-monospace,monospace}
+.p{cursor:grab}.p>circle{fill:var(--a);stroke:#14181b;stroke-width:.04}.p.geraet>circle{fill:#dfe6e6}.p.ding>circle{fill:#8fc7e8}.p.ding.rollo>circle{fill:#9ad3a8}.p.ding.klima>circle{fill:#f3a583}.p.ding.sicher>circle{fill:#cdb2ee}.p .z{fill:none;stroke:#14181b;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.p text{font-size:.2px;fill:#fff;paint-order:stroke;stroke:#14181b;stroke-width:.07px;text-anchor:middle;pointer-events:none}.p.schild text{font-size:.27px;pointer-events:all}.p.schild rect{fill:#14181bcc}.p.wahl>circle{stroke:#fff;stroke-width:.07}.p.wahl rect{stroke:#fff;stroke-width:.04}.p.falsch>circle{fill:var(--w)}
+[data-ebene]{display:inline-flex;align-items:center;gap:8px}[data-ebene]:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--a)}[data-ebene=geraet]:before{background:#8fc7e8}[data-ebene=rollo]:before{background:#9ad3a8}[data-ebene=klima]:before{background:#f3a583}[data-ebene=sicher]:before{background:#cdb2ee}button[data-ebene][aria-pressed=true]{background:none;color:var(--t);border-color:#ffffff1f}button[data-ebene][aria-pressed=false]{background:none;color:var(--l);text-decoration:line-through}button[data-ebene][aria-pressed=false]:before{background:#59636a}
+dialog{width:min(720px,100vw);height:min(760px,100dvh);max-height:100dvh;padding:0;border:1px solid #ffffff26;border-radius:14px;background:var(--g);color:var(--t)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000a}.oben{padding:16px 16px 12px;display:grid;gap:10px;border-bottom:1px solid #ffffff1a}.oben h2{margin:0;font-size:20px}.oben .kopf{display:flex;justify-content:space-between;align-items:center;gap:12px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 12px}
+#wahl{flex:1;overflow:auto;padding:0 16px 16px}#wahl h3{position:sticky;top:0;margin:0;padding:14px 0 6px;font-size:15px;font-weight:600;color:var(--l);background:var(--g)}.zeile{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:6px 4px;border-bottom:1px solid #ffffff12;cursor:pointer;color:var(--t);font-size:16px;margin:0}.zeile>*{width:auto;margin:0}.zeile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.zeile span{min-width:0;overflow-wrap:anywhere}.zeile small{display:block;color:var(--l);font-size:13px}.zeile input,.haken input{min-height:0;width:22px;height:22px;accent-color:var(--a);margin:0}.haken{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--t);font-size:16px}.haken>*{display:inline;width:auto;margin:0}
+@media(max-width:800px){body{grid-template-columns:minmax(0,1fr);height:auto}svg#plan{flex:none;height:auto;max-height:70dvh}aside{border:0}.leiste,.chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.leiste button,.chips button{flex:none}dialog{width:100vw;height:100dvh;max-width:none;border:0;border-radius:0}.zeile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+#sprache{margin-left:auto}.leiste select{flex:none}
+</style>
+<main><div class="leiste" id="leiste"></div><svg id="plan" role="application" data-label="grundriss"></svg></main>
+<aside><section id="alt" hidden><h2 data-t="altTitel"></h2><p class="leise" data-t="altText"></p><button id="altja" data-t="laden"></button> <button id="altnein" data-t="nein"></button></section><section id="detail"></section><section id="offen"></section><section><h2 data-t="was"></h2><p class="leise" id="zahl"></p><button id="auswahl" style="width:100%" data-t="waehlen"></button></section><section><h2 data-t="notiz"></h2><textarea id="notiz" data-label="notiz" data-platz="notizBeispiel"></textarea></section>
+<section><h2 data-t="fertigFrage"></h2><div class="leise" id="pruef"></div><button class="haupt" id="fertig" style="width:100%;margin-top:8px" data-t="uebernehmen"></button><div id="ausgabe" hidden><label><span data-t="kopierText"></span><textarea id="aus" readonly></textarea></label><button id="kopieren" data-t="kopieren"></button> <button id="datei" data-t="datei"></button></div></section></aside>
+<dialog id="fenster" aria-labelledby="ftitel"><div class="oben"><div class="kopf"><h2 id="ftitel" data-t="was"></h2><button id="zu" data-t="fertig"></button></div><input id="suche" type="search" data-platz="suche" data-label="suchen"><div class="chips" id="chips"></div></div><div id="wahl"></div></dialog>
+<script>/*TEXTE*/</script>
+<script>
+const D = /*DATEN*/null, H = D.haus, M = H.masse, $ = id => document.getElementById(id), kopie = x => JSON.parse(JSON.stringify(x)), rund = x => Math.round(x * 100) / 100;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+/* Sprache: gewählt auf diesem Gerät, sonst aus haus.json, sonst die des Browsers. tx: Texte der Werkstatt, n: Name aus dem Beispielhaus, übersetzt nur zur Anzeige */
+const SPRACHE = 'werkstatt_sprache', gemerkt = (() => { try { return localStorage.getItem(SPRACHE); } catch { } })(); let tx, namen;
+const n = x => Object.hasOwn(namen, x) ? namen[x] : x, lampenName = l => n(l.name) || tx.neueLampe;
+function sprich(s) {
+  setzeSprache(s); tx = {fertig: T.fertig, ...T.werkstatt}; namen = D.uebersetzt?.[T.kuerzel] || {}; document.documentElement.lang = T.kuerzel; document.title = tx.titel;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = tx[e.dataset.t]; for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', tx[e.dataset.label]); for (const e of document.querySelectorAll('[data-platz]')) e.placeholder = tx[e.dataset.platz];
+}
+sprich(gemerkt || H.sprache || navigator.language);
+const HOEHE = {decke: M.raumhoehe - .1, pendel: 1.7, wand: 1.8, steh: 1.5, band: .4}, LAGER = 'werkstatt-' + D.version;
+const anfang = () => ({lampen: H.lampen.map(l => ({...kopie(l), name: D.namen[l.entitaet] || l.entitaet})), raeume: H.raeume.map(r => ({id: r.id, name: r.name, schild: [...r.schild]})), geraete: Object.entries(H.kameraziele).filter(([, k]) => k.name).map(([id, k]) => ({id, name: k.name, ziel: [...k.ziel]})), dinge: kopie(H.dinge || []), notiz: ''});
+let Z = anfang(), zurueck = [], stock = H.stockwerke[0].id, wahl = null, zug = null;
+const lies = k => { try { const s = JSON.parse(localStorage.getItem(k)); if (![s?.lampen, s?.raeume, s?.geraete].every(Array.isArray)) return null; if (!Array.isArray(s.dinge)) s.dinge = kopie(H.dinge || []); return s; } catch { return null; } };
+const eigen = lies(LAGER); if (eigen) Z = eigen;
+const sichern = () => { try { localStorage.setItem(LAGER, JSON.stringify(Z)); } catch { } };
+/* Wurde haus.json seit dem letzten Mal geändert: den früheren Stand anbieten, statt ihn still zu verlieren. Neues aus haus.json bleibt dabei erhalten. */
+const frueher = () => {
+  if (eigen) return null; let k = []; try { k = Object.keys(localStorage).filter(x => x.startsWith('werkstatt-') && x !== LAGER); } catch { }
+  for (const s of k.map(lies)) { if (!s) continue; const a = anfang(), l = s.lampen.filter(x => raum(x.raum)); if (!l.length) continue; const m = {lampen: [...l, ...a.lampen.filter(x => !l.some(y => y.entitaet === x.entitaet))], raeume: a.raeume.map(r => s.raeume.find(x => x.id === r.id) || r), geraete: a.geraete.map(g => s.geraete.find(x => x.id === g.id) || g), dinge: [...s.dinge.filter(x => raum(x.raum)), ...a.dinge.filter(x => !s.dinge.some(y => y.entitaet === x.entitaet))], notiz: s.notiz || ''}, o = z => JSON.stringify([z.dinge.map(x => [x.entitaet, x.raum, x.position, !!x.bestaetigen, !!x.immer]).sort(), z.lampen.map(x => [x.entitaet, x.raum, x.art, x.positionen]).sort(), z.raeume.map(r => [r.id, r.name, r.schild]), z.geraete.map(g => [g.id, g.ziel])]); if (o(m) !== o(a)) return m; }
+  return null;
+};
+const merke = () => { zurueck.push(JSON.stringify(Z)); if (zurueck.length > 200) zurueck.shift(); };
+const raum = id => H.raeume.find(r => r.id === id), drin = (x, y, p) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) d = !d; return d; };
+const raumBei = (x, y) => H.raeume.find(r => r.stock === stock && drin(x, y, r.flaeche));
+const falsch = l => !raum(l.raum) || l.positionen.some(p => !drin(p[0], p[1], raum(l.raum).flaeche));
+const GRUPPEN = ['licht', 'geraet', 'rollo', 'klima', 'sicher'], KATALOG = new Map(D.geraete.map(g => [g.id, g])), info = e => KATALOG.get(e) || {id: e, name: e, art: 'schalter', gruppe: 'geraet'};
+const bild = g => D.symbole[g.symbol] || D.symbole.stecker, dingName = d => n(d.name || info(d.entitaet).name), dingFalsch = d => !raum(d.raum) || !drin(d.position[0], d.position[1], raum(d.raum).flaeche);
+let aus = new Set(), filter = '', alles = false;
+/** Freie Stelle im Raum: nah am Schild, mit Abstand zu allem, was dort schon liegt */
+function platz(r) {
+  const belegt = [...Z.lampen.flatMap(l => l.positionen), ...Z.dinge.map(d => d.position), r.schild], xs = r.flaeche.map(p => p[0]), ys = r.flaeche.map(p => p[1]); let gut = null, best = -1;
+  for (let x = Math.min(...xs) + .55; x < Math.max(...xs) - .4; x += .25) for (let y = Math.min(...ys) + .55; y < Math.max(...ys) - .4; y += .25) { if (!drin(x, y, r.flaeche)) continue; const a = Math.min(.6, ...belegt.map(p => Math.hypot(p[0] - x, p[1] - y))), w = a * 10 - Math.hypot(x - r.schild[0], y - r.schild[1]) * .1; if (w > best) { best = w; gut = [rund(x), rund(y)]; } }
+  return gut || [...r.schild];
+}
+function rein(e) {
+  const g = info(e), ort = g.ort, r = raum(g.raum) || (ort && H.raeume.find(q => q.stock === ort[0] && drin(ort[1], ort[2], q.flaeche))) || H.raeume.find(q => q.stock === stock) || H.raeume[0];
+  const p = ort && drin(ort[1], ort[2], r.flaeche) ? [ort[1], ort[2]] : platz(r); Z.dinge.push({entitaet: e, raum: r.id, position: [...p, .9], ...(g.heikel ? {bestaetigen: true} : {})});
+}
+const offen = () => D.lampen.filter(e => !Z.lampen.some(l => l.entitaet === e));
+/* Der Knopf im Dashboard folgt der Lampe: Mitte aller Punkte, höchstens 0,9 m hoch */
+const knopf = l => { const n = l.positionen.length, m = i => rund(l.positionen.reduce((a, p) => a + p[i], 0) / n); return [m(0), m(1), Math.min(.9, m(2))]; };
+
+function plan() {
+  const B = M.breite, T = M.tiefe, I = M.innenwand, A = M.aussenwand, y = v => T - v, eck = (x0, y0, x1, y1, f) => `<rect x="${x0}" y="${y(y1)}" width="${x1 - x0}" height="${y1 - y0}" fill="${f}"/>`; let s = `<image href="${D.bilder[stock]}" width="${B}" height="${T}" preserveAspectRatio="none"/>`;
+  const W = '#3a4246'; s += eck(0, 0, B, A, W) + eck(0, T - A, B, T, W) + eck(0, 0, A, T, W) + eck(B - A, 0, B, T, W);
+  for (const w of H.waende[stock]) { const [a, b] = [w.von, w.bis], x = a[0] === b[0]; s += x ? eck(a[0] - I / 2, Math.min(a[1], b[1]), a[0] + I / 2, Math.max(a[1], b[1]), W) : eck(Math.min(a[0], b[0]), a[1] - I / 2, Math.max(a[0], b[0]), a[1] + I / 2, W); }
+  const loch = (o, f) => { const w = o.wand; return w === 'S' ? eck(o.von, 0, o.bis, A, f) : w === 'N' ? eck(o.von, T - A, o.bis, T, f) : w === 'W' ? eck(0, o.von, A, o.bis, f) : w === 'O' ? eck(B - A, o.von, B, o.bis, f) : w[0] === 'x' ? eck(+w.slice(1) - I / 2, o.von, +w.slice(1) + I / 2, o.bis, f) : eck(o.von, +w.slice(1) - I / 2, o.bis, +w.slice(1) + I / 2, f); };
+  for (const f of H.fenster) if (f.stock === stock) s += loch(f, '#9fd0e6'); for (const t of H.tueren) if (t.stock === stock) s += loch(t, t.art === 'offen' ? '#c9c4b8' : '#c98b4e');
+  const kl = (a, i, k = '') => `class="p ${k}${wahl && wahl[0] === a && wahl[1] === i ? ' wahl' : ''}" data-a="${a}" data-i="${i}"`;
+  Z.raeume.forEach((r, i) => { if (raum(r.id).stock === stock) { const b = n(r.name).length * .155 + .2; s += `<g ${kl('schild', i, 'schild')}><rect x="${r.schild[0] - b / 2}" y="${y(r.schild[1]) - .24}" width="${b}" height=".4" rx=".08"/><text x="${r.schild[0]}" y="${y(r.schild[1]) + .06}">${esc(n(r.name))}</text></g>`; } });
+  Z.geraete.forEach((g, i) => { if (H.kameraziele[g.id].stock === stock) s += `<g ${kl('geraet', i, 'geraet')}><circle cx="${g.ziel[0]}" cy="${y(g.ziel[1])}" r=".17"/><text x="${g.ziel[0]}" y="${y(g.ziel[1]) - .25}">${esc(n(g.name))}</text></g>`; });
+  Z.lampen.forEach((l, i) => { if (raum(l.raum)?.stock !== stock || aus.has('licht')) return; if (l.positionen.length > 1) s += `<polyline points="${l.positionen.map(p => p[0] + ',' + y(p[1])).join(' ')}" fill="none" stroke="#f0c26c" stroke-width="${l.art === 'band' ? .09 : .03}"${l.art === 'band' ? '' : ' stroke-dasharray=".1 .1"'}/>`; l.positionen.forEach((p, k) => { s += `<g ${kl('lampe', i, falsch(l) ? 'falsch' : '')} data-n="${k}"><circle cx="${p[0]}" cy="${y(p[1])}" r=".19"/>${k ? '' : `<text x="${p[0]}" y="${y(p[1]) - .27}">${esc(lampenName(l))}</text>`}</g>`; }); });
+  const hier = Z.dinge.filter(d => raum(d.raum)?.stock === stock && !aus.has(info(d.entitaet).gruppe)), eng = hier.length > 10;
+  Z.dinge.forEach((d, i) => { if (!hier.includes(d)) return; const [x, q] = d.position, w = wahl && wahl[0] === 'ding' && wahl[1] === i, R = eng ? .14 : .17, m = R * 1.35 / 24; s += `<g ${kl('ding', i, 'ding ' + info(d.entitaet).gruppe + (dingFalsch(d) ? ' falsch' : ''))}><title>${esc(dingName(d))}</title><circle cx="${x}" cy="${y(q)}" r="${R}"/><g class="z" transform="translate(${x - 12 * m} ${y(q) - 12 * m}) scale(${m})">${bild(info(d.entitaet))}</g>${eng && !w ? '' : `<text x="${x}" y="${y(q) - R - .08}">${esc(dingName(d))}</text>`}</g>`; });
+  $('plan').setAttribute('viewBox', `-.2 -.2 ${B + .4} ${T + .4}`); $('plan').innerHTML = s; document.querySelectorAll('.p.wahl').forEach(g => g.parentNode.append(g)); // Gewähltes liegt obenauf
+}
+/** Auswahl der Sprache in der Leiste */
+const sprachwahl = () => `<select id="sprache" aria-label="${tx.sprache}">${Object.entries(SPRACHEN).map(([k, s]) => `<option value="${k}"${k === T.kuerzel ? ' selected' : ''}>${s.name}</option>`).join('')}</select>`;
+function feld(name, inhalt) { return `<label>${name}${inhalt}</label>`; }
+function tafel() {
+  const da = GRUPPEN.filter(g => g === 'licht' || Z.dinge.some(d => info(d.entitaet).gruppe === g)); html('leiste', H.stockwerke.map(s => `<button data-stock="${esc(s.id)}" aria-pressed="${s.id === stock}">${esc(n(s.name))}</button>`).join('') + `<button id="undo"${zurueck.length ? '' : ' disabled'}>${tx.rueckgaengig}</button><button id="neu">${tx.lampeNeu}</button>` + (da.length > 1 ? da.map(g => `<button data-ebene="${g}" aria-pressed="${!aus.has(g)}" title="${tx.einAus}">${tx.gruppen[g]}</button>`).join('') : '') + sprachwahl());
+  $('zahl').textContent = tx.anzahl(Z.dinge.length); const gew = document.querySelector('[data-filter=gewaehlt]'); if (gew) gew.textContent = tx.gewaehlt(Z.dinge.length);
+  let h = `<h2>${tx.auswahl}</h2><p class="leise">${tx.auswahlText}</p>`; const [a, i] = wahl || [];
+  if (a === 'lampe') { const l = Z.lampen[i], opt = (o, w) => o.map(([v, t]) => `<option value="${esc(v)}"${v === w ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    h = `<h2>${esc(lampenName(l))}</h2>` + feld(tx.name, `<input data-f="name" value="${esc(lampenName(l))}">`) + feld(tx.entitaet, `<input data-f="entitaet" value="${esc(l.entitaet)}" spellcheck="false">`) + feld(tx.raum, `<select data-f="raum">${opt(H.raeume.map(r => [r.id, n(r.name)]), l.raum)}</select>`) + feld(tx.art, `<select data-f="art">${opt(Object.entries(tx.arten), l.art)}</select>`) + feld(tx.hoehe, `<input data-f="hoehe" type="number" step="0.05" min="0" max="${M.raumhoehe}" value="${l.positionen[0][2]}">`)
+      + `<p class="leise">${tx.stellen(l.positionen.length)}</p><button data-tu="plus">${tx.stelleDazu}</button> <button data-tu="minus"${l.positionen.length < 2 || (l.art === 'band' && l.positionen.length < 3) ? ' disabled' : ''}>${tx.stelleWeg}</button><p></p><button data-tu="weg" class="warn">${tx.lampeWeg}</button>`; }
+  if (a === 'schild') h = `<h2>${tx.raum}</h2>` + feld(tx.name, `<input data-f="name" value="${esc(n(Z.raeume[i].name))}">`);
+  if (a === 'geraet') h = `<h2>${esc(n(Z.geraete[i].name))}</h2><p class="leise">${tx.kameraziel}</p>`;
+  if (a === 'ding') { const d = Z.dinge[i], g = info(d.entitaet), sch = ['schalter', 'aktion'].includes(g.art);
+    h = `<h2>${esc(dingName(d))}</h2><p class="leise">${esc(d.entitaet)}</p>` + feld(tx.name, `<input data-f="name" value="${esc(dingName(d))}">`) + feld(tx.raum, `<select data-f="raum">${H.raeume.map(r => `<option value="${esc(r.id)}"${r.id === d.raum ? ' selected' : ''}>${esc(n(r.name))}</option>`).join('')}</select>`)
+      + (sch ? `<label class="haken"><input type="checkbox" data-f="bestaetigen"${d.bestaetigen ? ' checked' : ''}><span>${tx.zweiterTipp}</span></label>` : g.art === 'tor' ? `<p class="leise">${tx.tor}</p>` : '') + `<label class="haken"><input type="checkbox" data-f="immer"${d.immer ? ' checked' : ''}><span>${tx.immer}</span></label><button data-tu="weg" class="warn">${tx.vonKarte}</button>`; }
+  html('detail', h); const o = offen(); html('offen', `<h2>${tx.offen}</h2>` + (o.length ? `<div class="liste">${o.map(e => `<button data-setze="${esc(e)}">${esc(n(D.namen[e] || e))}</button>`).join('')}</div>` : `<p class="leise">${tx.alleDa}</p>`));
+  const f = [...Z.lampen.filter(falsch), ...Z.dinge.filter(dingFalsch).map(d => ({name: dingName(d)}))]; $('pruef').className = f.length ? 'warn' : 'leise'; $('pruef').textContent = f.length ? tx.falsch(f.map(lampenName).join(', ')) : tx.richtig;
+  if ($('notiz') !== document.activeElement) $('notiz').value = Z.notiz;
+}
+const zeige = () => { plan(); tafel(); sichern(); $('ausgabe').hidden = true; };
+/* HTML angleichen statt ersetzen: Tasten bleiben dieselben Elemente, sonst geht ein Klick verloren, der gerade eine Eingabe abschließt */
+function gleiche(a, b) {
+  const x = [...a.childNodes], y = [...b.childNodes]; if (x.length !== y.length || x.some((n, i) => n.nodeName !== y[i].nodeName)) { a.replaceChildren(...y); return; }
+  x.forEach((n, i) => { const m = y[i]; if (n.nodeType === 3) { if (n.data !== m.data) n.data = m.data; return; } for (const q of [...n.attributes]) if (!m.hasAttribute(q.name)) n.removeAttribute(q.name); for (const q of m.attributes) n.setAttribute(q.name, q.value); gleiche(n, m); if (n.localName === 'input') { n.value = m.getAttribute('value') ?? (n.type === 'checkbox' ? 'on' : ''); n.checked = m.hasAttribute('checked'); } if (n.localName === 'select') n.value = m.value; });
+}
+const html = (id, h) => { const t = document.createElement('template'); t.innerHTML = h; gleiche($(id), t.content); };
+const punkt = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('plan').getScreenCTM().inverse()); return [rund(Math.min(M.breite, Math.max(0, p.x))), rund(Math.min(M.tiefe, Math.max(0, M.tiefe - p.y)))]; };
+function setze(entitaet) { merke(); const l = H.raeume.find(r => r.stock === stock), b = $('plan'), m = [M.breite / 2, M.tiefe / 2], r = raumBei(...m) || l; if (!r) return; const p = raumBei(...m) ? m : r.schild; Z.lampen.push({entitaet, raum: r.id, art: 'decke', positionen: [[...p, rund(HOEHE.decke)]], name: D.namen[entitaet] || ''}); wahl = ['lampe', Z.lampen.length - 1]; zeige(); }
+
+/* Offene Eingabe abschließen, bevor ein Tipp die Auswahl wechselt: sonst landet der Wert bei der falschen Lampe */
+document.addEventListener('pointerdown', e => { const a = document.activeElement; if (a !== e.target && $('detail').contains(a)) a.blur(); }, true);
+/* Kleine Punkte: daneben getippt zählt der nächste im Umkreis von 22 Pixeln */
+const naechster = e => { let gut = null, weit = 22; for (const k of document.querySelectorAll('.p>circle')) { const r = k.getBoundingClientRect(), w = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (w < weit) { weit = w; gut = k.parentNode; } } return gut; };
+$('plan').addEventListener('pointerdown', e => { const g = e.target.closest('.p') || naechster(e); if (!g) { wahl = null; zeige(); return; } wahl = [g.dataset.a, +g.dataset.i]; zug = {n: +(g.dataset.n || 0), neu: false, id: e.pointerId}; $('plan').setPointerCapture(e.pointerId); zeige(); });
+$('plan').addEventListener('pointermove', e => { if (!zug || e.pointerId !== zug.id) return; if (!zug.neu) { merke(); zug.neu = true; } const [x, y] = punkt(e), [a, i] = wahl; if (a === 'lampe') Z.lampen[i].positionen[zug.n].splice(0, 2, x, y); else if (a === 'ding') Z.dinge[i].position.splice(0, 2, x, y); else if (a === 'schild') Z.raeume[i].schild = [x, y]; else Z.geraete[i].ziel.splice(0, 2, x, y); plan(); });
+for (const t of ['pointerup', 'pointercancel']) $('plan').addEventListener(t, e => { if (!zug || e.pointerId !== zug.id) return; if (zug.neu && wahl[0] === 'lampe') { const l = Z.lampen[wahl[1]], r = l.positionen.map(p => raumBei(p[0], p[1])); if (r[0] && r.every(x => x === r[0])) l.raum = r[0].id; } if (zug.neu && wahl[0] === 'ding') { const d = Z.dinge[wahl[1]], r = raumBei(...d.position); if (r) d.raum = r.id; } zug = null; zeige(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const l = wahl?.[0] === 'lampe' && Z.lampen[wahl[1]];
+  if (b.dataset.stock) { stock = b.dataset.stock; wahl = null; zeige(); } else if (b.dataset.setze) setze(b.dataset.setze); else if (b.id === 'neu') setze('');
+  else if (b.id === 'undo') { Z = JSON.parse(zurueck.pop()); wahl = null; notiert = false; zeige(); }
+  else if (b.id === 'altja') { merke(); Z = alt; $('alt').hidden = true; zeige(); } else if (b.id === 'altnein') $('alt').hidden = true;
+  else if (b.dataset.tu === 'plus') { merke(); const p = l.positionen.at(-1); l.positionen.push([rund(Math.min(M.breite, p[0] + .5)), p[1], p[2]]); zeige(); } else if (b.dataset.tu === 'minus') { merke(); l.positionen.pop(); zeige(); } else if (b.dataset.tu === 'weg') { merke(); (wahl[0] === 'ding' ? Z.dinge : Z.lampen).splice(wahl[1], 1); wahl = null; zeige(); }
+  else if (b.dataset.ebene) { const g = b.dataset.ebene; aus.has(g) ? aus.delete(g) : aus.add(g); wahl = null; zeige(); }
+  else if (b.id === 'auswahl') { waehle(); $('fenster').showModal(); } else if (b.id === 'zu') $('fenster').close(); else if (b.dataset.filter !== undefined) { filter = b.dataset.filter; waehle(); } else if (b.id === 'alles') { alles = !alles; waehle(); }
+  else if (b.id === 'fertig') { $('aus').value = JSON.stringify(stand(), null, 1); $('ausgabe').hidden = false; $('aus').scrollIntoView({block: 'nearest'}); }
+  else if (b.id === 'kopieren') { $('aus').select(); (navigator.clipboard?.writeText($('aus').value) || Promise.reject()).catch(() => document.execCommand('copy')); b.textContent = tx.kopiert; setTimeout(() => { b.textContent = tx.kopieren; }, 1500); }
+  else if (b.id === 'datei') { const u = URL.createObjectURL(new Blob([$('aus').value], {type: 'application/json'})), a = document.createElement('a'); a.href = u; a.download = 'stand.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+});
+/* Auswahlfeld: nach Raum sortiert, Gewähltes sofort auf dem Plan */
+function waehle() {
+  const q = $('suche').value.trim().toLowerCase(), dran = new Map(Z.dinge.map(d => [d.entitaet, d.raum])), bereich = g => n(raum(dran.get(g.id) || g.raum)?.name || g.bereich) || tx.ohneRaum, treffer = D.geraete.filter(g => (alles || !g.unwichtig || dran.has(g.id)) && (!filter || (filter === 'gewaehlt' ? dran.has(g.id) : g.gruppe === filter)) && (!q || `${n(g.name)} ${g.id} ${bereich(g)}`.toLowerCase().includes(q)));
+  const nach = new Map(); for (const g of treffer.sort((a, b) => n(a.name).localeCompare(n(b.name)))) { const k = bereich(g); if (!nach.has(k)) nach.set(k, []); nach.get(k).push(g); }
+  const rang = k => { const i = H.raeume.findIndex(r => n(r.name) === k); return i < 0 ? 900 + (k === tx.ohneRaum) : i; }, versteckt = D.geraete.filter(g => g.unwichtig).length;
+  html('chips', `<button data-filter="" aria-pressed="${!filter}">${tx.alle}</button><button data-filter="gewaehlt" aria-pressed="${filter === 'gewaehlt'}">${tx.gewaehlt(Z.dinge.length)}</button>` + GRUPPEN.slice(1).filter(g => D.geraete.some(x => x.gruppe === g)).map(g => `<button data-filter="${g}" aria-pressed="${filter === g}">${tx.gruppen[g]}</button>`).join('') + (versteckt ? `<button id="alles" aria-pressed="${alles}">${tx.unwichtig(versteckt)}</button>` : ''));
+  const oben = $('wahl').scrollTop; $('wahl').innerHTML = [...nach.keys()].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b)).map(k => `<h3>${esc(k)}</h3>` + nach.get(k).map(g => `<label class="zeile"><svg viewBox="0 0 24 24" aria-hidden="true">${bild(g)}</svg><span>${esc(n(g.name))}<small>${esc(g.id)}</small></span><input type="checkbox" data-geraet="${esc(g.id)}"${dran.has(g.id) ? ' checked' : ''}></label>`).join('')).join('') || `<p class="leise">${tx.nichts}</p>`; $('wahl').scrollTop = oben;
+}
+$('leiste').addEventListener('change', e => { if (e.target.id !== 'sprache') return; try { localStorage.setItem(SPRACHE, e.target.value); } catch { } sprich(e.target.value); plan(); tafel(); waehle(); });
+$('suche').addEventListener('input', waehle);
+$('wahl').addEventListener('change', e => { const id = e.target.dataset.geraet; if (!id) return; merke(); if (e.target.checked) { rein(id); wahl = ['ding', Z.dinge.length - 1]; stock = raum(Z.dinge.at(-1).raum).stock; aus.delete(info(id).gruppe); } else { Z.dinge = Z.dinge.filter(d => d.entitaet !== id); wahl = null; } zeige(); });
+$('detail').addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f || !wahl) return; const [a, i] = wahl, o = a === 'lampe' ? Z.lampen[i] : a === 'ding' ? Z.dinge[i] : Z.raeume[i], v = e.target.value.trim(); merke();
+  if (e.target.type === 'checkbox') { if (e.target.checked) o[f] = true; else delete o[f]; zeige(); return; }
+  if (f === 'hoehe') { const h = Math.min(M.raumhoehe, Math.max(0, +v || 0)); o.positionen.forEach(p => { p[2] = rund(h); }); }
+  else if (f === 'art') { o.art = v; o.positionen.forEach(p => { p[2] = rund(HOEHE[v]); }); if (v === 'band' && o.positionen.length < 2) { const p = o.positionen[0]; o.positionen.push([rund(Math.min(M.breite, p[0] + 1)), p[1], p[2]]); } }
+  else if (f === 'raum') { o.raum = v; if (a === 'ding' && dingFalsch(o)) o.position.splice(0, 2, ...platz(raum(v))); stock = raum(v).stock; } else o[f] = v || o[f];
+  zeige();
+});
+let notiert = false; $('notiz').addEventListener('focus', () => { notiert = false; }); $('notiz').addEventListener('input', e => { if (!notiert) { merke(); notiert = true; $('undo').disabled = false; } Z.notiz = e.target.value; sichern(); $('ausgabe').hidden = true; });
+const stand = () => ({werkstatt: 1, haus: D.version, lampen: Z.lampen.map(({name, ...l}) => ({entitaet: l.entitaet, raum: l.raum, art: l.art, positionen: l.positionen, knopf: knopf(l)})), raeume: Object.fromEntries(Z.raeume.map(r => [r.id, {name: r.name, schild: r.schild}])), kameraziele: Object.fromEntries(Z.geraete.map(g => [g.id, g.ziel])), dinge: Z.dinge, umbenannt: Object.fromEntries(Z.lampen.filter(l => l.name && l.name !== (D.namen[l.entitaet] || l.entitaet)).map(l => [l.entitaet, l.name])), notiz: Z.notiz});
+const alt = frueher(); $('alt').hidden = !alt;
+zeige();
+</script></html>

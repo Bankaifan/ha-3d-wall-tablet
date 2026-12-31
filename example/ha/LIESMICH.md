@@ -1,0 +1,3 @@
+Dieser Ordner ersetzt Home Assistant: `states.json` (Zustände), `services.json` (Dienste), `areas.json` (Bereiche). `index.html` hängt die Karte aus `config/dashboard.json` ein, protokolliert Dienstaufrufe in `window.rufe` und schaltet nichts. Mit `?sprache=en` zeigt sie das Beispiel auf Englisch, `namen.en.json` übersetzt dafür die Namen der Räume und Geräte. In das echte Home Assistant gehört diese Datei nicht. Ein Kamerabild gibt es nicht.
+
+`config/` entspricht dem Ordner `config` in Home Assistant und wird von `bau/packen.py` geschrieben: `config/www/hausmodell/` ist dort unter `/local/hausmodell/` erreichbar.

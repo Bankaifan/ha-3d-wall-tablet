@@ -1,0 +1,5 @@
+bpy==5.2.6
+numpy==2.5.3
+pillow>=13,<14
+playwright==1.63.0
+fonttools[woff]==4.67.0

@@ -1,0 +1,8 @@
+{
+ "bedroom": "Bedroom",
+ "hall": "Hall",
+ "bathroom": "Bathroom",
+ "office": "Office",
+ "living": "Living",
+ "_hinweis": "INVENTED from MY-HOME.md. vacuum.robo is mapped to bedroom, hall, office, living, not bathroom"
+}

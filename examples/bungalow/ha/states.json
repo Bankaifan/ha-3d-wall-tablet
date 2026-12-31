@@ -1,0 +1,200 @@
+{
+ "light.bedroom": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Bedroom ceiling",
+   "supported_color_modes": [
+    "brightness"
+   ]
+  }
+ },
+ "light.hall": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Hall",
+   "supported_color_modes": [
+    "onoff"
+   ]
+  }
+ },
+ "light.bathroom": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Bathroom",
+   "brightness": 255,
+   "rgb_color": [
+    255,
+    240,
+    220
+   ],
+   "color_mode": "color_temp",
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ]
+  }
+ },
+ "light.office_desk": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Office floor lamp",
+   "brightness": 160,
+   "rgb_color": [
+    255,
+    205,
+    150
+   ],
+   "color_mode": "color_temp",
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ]
+  }
+ },
+ "light.dining": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Dining table",
+   "brightness": 130,
+   "rgb_color": [
+    255,
+    190,
+    120
+   ],
+   "color_mode": "color_temp",
+   "supported_color_modes": [
+    "color_temp",
+    "hs"
+   ]
+  }
+ },
+ "light.kitchen": {
+  "state": "unavailable",
+  "attributes": {
+   "friendly_name": "Kitchen strip"
+  }
+ },
+ "light.sofa": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Sofa floor lamp",
+   "supported_color_modes": [
+    "brightness"
+   ]
+  }
+ },
+ "cover.bedroom": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Bedroom blind",
+   "current_position": 100,
+   "supported_features": 15,
+   "device_class": "shutter"
+  }
+ },
+ "cover.office": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Office blind",
+   "current_position": 35,
+   "supported_features": 15,
+   "device_class": "shutter"
+  }
+ },
+ "cover.living": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Living blind",
+   "current_position": 60,
+   "supported_features": 15,
+   "device_class": "shutter"
+  }
+ },
+ "weather.home": {
+  "state": "partlycloudy",
+  "attributes": {
+   "friendly_name": "Home",
+   "temperature": 18.4,
+   "temperature_unit": "°C",
+   "humidity": 61,
+   "supported_features": 1
+  }
+ },
+ "sun.sun": {
+  "state": "above_horizon",
+  "attributes": {
+   "friendly_name": "Sun",
+   "elevation": 32.5,
+   "azimuth": 150
+  }
+ },
+ "sensor.house_power": {
+  "state": "612",
+  "attributes": {
+   "friendly_name": "House power",
+   "unit_of_measurement": "W",
+   "device_class": "power"
+  }
+ },
+ "sensor.power_price": {
+  "state": "0.2831",
+  "attributes": {
+   "friendly_name": "Power price",
+   "unit_of_measurement": "EUR/kWh",
+   "today": [
+    0.31,
+    0.3036,
+    0.2971,
+    0.2907,
+    0.2843,
+    0.2779,
+    0.2914,
+    0.305,
+    0.3186,
+    0.3021,
+    0.2757,
+    0.2493,
+    0.2229,
+    0.1764,
+    0.192,
+    0.2164,
+    0.2529,
+    0.2893,
+    0.3257,
+    0.3421,
+    0.3386,
+    0.325,
+    0.3114,
+    0.2979
+   ],
+   "tomorrow": []
+  }
+ },
+ "sensor.car_battery": {
+  "state": "64",
+  "attributes": {
+   "friendly_name": "Car battery",
+   "unit_of_measurement": "%",
+   "device_class": "battery"
+  }
+ },
+ "device_tracker.car": {
+  "state": "home",
+  "attributes": {
+   "friendly_name": "Car"
+  }
+ },
+ "switch.wallbox": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Wallbox"
+  }
+ },
+ "vacuum.robo": {
+  "state": "docked",
+  "attributes": {
+   "friendly_name": "Robo",
+   "supported_features": 30524
+  }
+ }
+}

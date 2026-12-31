@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=1280"><style>body{margin:0;background:#000}#karte{width:1280px;height:800px}</style><div id=karte></div>
+<script type=module>
+/* Nachgebildetes Home Assistant. ?ein=1 nimmt ha/config/dashboard.json. Schaltet nichts, protokolliert in window.rufe
+   ?sprache=en stellt die Karte um und übersetzt die Namen des Beispielhauses mit ha/namen.en.json, nur hier. */
+const hol=async u=>(await fetch(u)).json(),sprache=new URLSearchParams(location.search).get('sprache'),N=sprache&&sprache!=='de'?await hol(`/ha/namen.${sprache}.json`).catch(()=>null):null;
+const ue=x=>N?JSON.parse(JSON.stringify(x),(k,v)=>['name','friendly_name','media_title'].includes(k)&&Object.hasOwn(N,v)?N[v]:v):x;
+window.rufe=[];window.abos=0;const st=ue(await hol('/ha/states.json'));for(const k in st)Object.assign(st[k],{entity_id:k,last_changed:new Date().toISOString()});
+const bereiche=Object.fromEntries(Object.entries(await hol('/ha/areas.json')).filter(([k])=>k[0]!=='_').map(([k,n])=>[k,{area_id:k,name:n}]));
+customElements.define('ha-icon',class extends HTMLElement{});
+const T=()=>[1,2,6,11,16,19,21,21,16,11,6,2][new Date().getMonth()];/* Vorhersage passend zum Monat */
+const conn={subscribeMessage:async(cb,m)=>{window.abos++;if(m.type==='weather/subscribe_forecast')setTimeout(()=>cb({type:'daily',forecast:[1,2,3,4].map(i=>({datetime:new Date(Date.now()+i*864e5).toISOString(),condition:['rainy','cloudy','snowy','sunny'][i-1],temperature:T()+1-i,templow:T()-5-i}))}),5);return()=>{window.abos--}},subscribeEvents:async()=>{window.abos++;return()=>{window.abos--}},addEventListener(){},removeEventListener(){}};
+let states=st;const bau=()=>({states,user:{name:'Tablet',is_admin:false},language:sprache||'de',locale:{language:sprache||'de'},config:{time_zone:'Europe/Berlin',latitude:50,longitude:11},themes:{darkMode:true},areas:bereiche,connected:true,connection:conn,hassUrl:p=>p||'/',callService:async(d,s,x={},t={})=>{window.rufe.push([d,s,{...x,...t}])},callWS:async()=>({}),callApi:async()=>({}),formatEntityState:o=>o.state});
+const D=await hol('/ha/config/dashboard.json');for(const r of D.resources)await import(r.url.replace('/local/','/ha/config/www/'));
+const c={...D.config.views[0].cards[0],...(sprache&&{sprache}),...(N&&{haus:ue(await hol('/ha/config/www/hausmodell/haus.json'))})};
+/* zusatz: weitere Kartenkonfiguration, etwa {haus} zum Ausprobieren */
+window.neu=(zusatz={})=>{const e=document.createElement(c.type.replace('custom:',''));e.setConfig(structuredClone({...c,...zusatz}));e.hass=bau();document.querySelector('#karte').replaceChildren(e);window.karte=e};
+window.setze=o=>{states={...states};for(const k in o)if(o[k]===null)delete states[k];else states[k]={...states[k],entity_id:k,...o[k]};window.karte.hass=bau()};window.alle=()=>states;window.neu();window.bereit=true;
+</script>

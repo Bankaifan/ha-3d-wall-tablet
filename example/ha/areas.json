@@ -1,0 +1,12 @@
+{
+ "kueche": "Küche",
+ "wohnzimmer": "Wohnzimmer",
+ "diele": "Diele",
+ "gaeste_wc": "WC",
+ "technik": "Technik",
+ "schlafzimmer": "Schlafzimmer",
+ "bad": "Bad",
+ "mia": "Mia",
+ "flur_oben": "Flur oben",
+ "_hinweis": "vacuum.robbi ist diesen Bereichen in Home Assistant zugeordnet; er fährt nur im EG"
+}

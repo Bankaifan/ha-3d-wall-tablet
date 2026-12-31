@@ -1,0 +1,14 @@
+# Your home stays on your computer
+/my-home/*
+!/my-home/README*.md
+!/my-home/export.jinja
+!/my-home/MY-HOME.template*.md
+/house/
+# Rendered raw data, can be recreated
+roh
+stand.json
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store

@@ -1,0 +1,73 @@
+{
+ "sprache": "en",
+ "masse": {"breite": 12, "tiefe": 9, "aussenwand": 0.36, "innenwand": 0.12, "schnitt": 1.45, "raumhoehe": 2.5, "geschoss": 2.8},
+ "stockwerke": [
+  {"id": "EG", "name": "House", "sauger": true}
+ ],
+ "raeume": [
+  {"id": "bedroom", "name": "Bedroom", "stock": "EG", "flaeche": [[0, 0], [5, 0], [5, 4], [0, 4]], "schild": [3.5, 1], "lichtzone": "bedroom", "bereich": "bedroom"},
+  {"id": "hall", "name": "Hall", "stock": "EG", "flaeche": [[5, 0], [7, 0], [7, 5], [5, 5]], "schild": [6, 0.8], "lichtzone": "hall", "bereich": "hall"},
+  {"id": "bathroom", "name": "Bathroom", "stock": "EG", "flaeche": [[7, 0], [12, 0], [12, 3], [7, 3]], "schild": [8.6, 0.9], "lichtzone": "bathroom"},
+  {"id": "office", "name": "Office", "stock": "EG", "flaeche": [[7, 3], [12, 3], [12, 5], [7, 5]], "schild": [9, 4], "lichtzone": "office", "bereich": "office"},
+  {"id": "living", "name": "Living", "stock": "EG", "flaeche": [[0, 4], [5, 4], [5, 5], [12, 5], [12, 9], [0, 9]], "schild": [4.6, 6], "lichtzone": "living", "bereich": "living"}
+ ],
+ "lichtzonen": {
+  "bedroom": [[0, 0, 5, 4]],
+  "hall": [[5, 0, 7, 5], [5.3, 5, 6.7, 6.1]],
+  "bathroom": [[7, 0, 12, 3]],
+  "office": [[7, 3, 12, 5]],
+  "living": [[0, 4, 5, 9], [5, 5, 12, 9], [5.3, 3.9, 6.7, 5]]
+ },
+ "lampen": [
+  {"entitaet": "light.bedroom", "raum": "bedroom", "art": "decke", "positionen": [[2.5, 2.1, 2.4]], "knopf": [2.5, 2.1, 0.9]},
+  {"entitaet": "light.hall", "raum": "hall", "art": "decke", "positionen": [[6, 1.5, 2.4], [6, 3.7, 2.4]], "knopf": [6, 2.6, 0.9]},
+  {"entitaet": "light.bathroom", "raum": "bathroom", "art": "decke", "positionen": [[9.3, 1.7, 2.4]], "knopf": [9.3, 1.7, 0.9]},
+  {"entitaet": "light.office_desk", "raum": "office", "art": "steh", "positionen": [[11.35, 4.72, 1.5]], "knopf": [11.35, 4.72, 0.9]},
+  {"entitaet": "light.dining", "raum": "living", "art": "pendel", "positionen": [[6.5, 7.5, 1.7]], "knopf": [6.5, 7.5, 0.9]},
+  {"entitaet": "light.kitchen", "raum": "living", "art": "band", "positionen": [[11.55, 5.4, 1.35], [11.55, 7, 1.35], [11.55, 8.5, 1.35]], "knopf": [11.55, 6.97, 0.9]},
+  {"entitaet": "light.sofa", "raum": "living", "art": "steh", "positionen": [[3.2, 8.15, 1.5]], "knopf": [3.2, 8.15, 0.9]}
+ ],
+ "waende": {
+  "EG": [{"von": [5, 0.36], "bis": [5, 4.94]}, {"von": [7, 0.36], "bis": [7, 4.94]}, {"von": [0.36, 4], "bis": [4.94, 4]}, {"von": [7.06, 3], "bis": [11.64, 3]}, {"von": [4.94, 5], "bis": [11.64, 5]}]
+ },
+ "tueren": [
+  {"id": "front", "stock": "EG", "wand": "S", "von": 5.5, "bis": 6.5, "art": "haustuer"},
+  {"id": "bedroom", "stock": "EG", "wand": "x5", "von": 2.75, "bis": 3.6, "art": "tuer", "band": 3.6, "auf": -1},
+  {"id": "bathroom", "stock": "EG", "wand": "x7", "von": 1.95, "bis": 2.8, "art": "tuer", "band": 2.8, "auf": 1, "annahme": true},
+  {"id": "office", "stock": "EG", "wand": "x7", "von": 3.2, "bis": 4.05, "art": "tuer", "band": 3.2, "auf": 1, "annahme": true},
+  {"id": "hall_living", "stock": "EG", "wand": "y5", "von": 5.3, "bis": 6.7, "art": "offen"}
+ ],
+ "fenster": [
+  {"id": "bedroom", "stock": "EG", "wand": "S", "von": 1.7, "bis": 3.3, "unten": 0.9, "oben": 2.25, "annahme": true},
+  {"id": "bathroom", "stock": "EG", "wand": "S", "von": 8.85, "bis": 9.75, "unten": 1.3, "oben": 2.25, "annahme": true},
+  {"id": "office", "stock": "EG", "wand": "O", "von": 3.3, "bis": 4.7, "unten": 0.9, "oben": 2.25, "annahme": true},
+  {"id": "living", "stock": "EG", "wand": "N", "von": 1.25, "bis": 4.75, "unten": 0.05, "oben": 2.3},
+  {"id": "kitchen", "stock": "EG", "wand": "N", "von": 8.7, "bis": 10.3, "unten": 1.0, "oben": 2.25}
+ ],
+ "rollos": [
+  {"entitaet": "cover.bedroom", "fenster": "bedroom", "name": "Bedroom"},
+  {"entitaet": "cover.office", "fenster": "office", "name": "Office"},
+  {"entitaet": "cover.living", "fenster": "living", "name": "Living"}
+ ],
+ "fensterlicht": [
+  {"id": "bedroom", "fenster": "bedroom", "ort": [2.5, 1.9, 1.9], "lampen": ["light.bedroom"], "rollo": "cover.bedroom"},
+  {"id": "bathroom", "fenster": "bathroom", "ort": [9.3, 1.5, 1.9], "staerke": 1.5, "lampen": ["light.bathroom"]},
+  {"id": "office", "fenster": "office", "ort": [10.7, 4.0, 1.7], "lampen": ["light.office_desk"], "rollo": "cover.office"}
+ ],
+ "geraete": {"wetter": "weather.home", "sonne": "sun.sun", "verbrauch": "sensor.house_power", "preis": "sensor.power_price", "akku": "sensor.car_battery", "auto": "device_tracker.car", "wallbox": "switch.wallbox", "sauger": "vacuum.robo"},
+ "kameraziele": {
+  "EG": {"stock": "EG", "ziel": [6.2, 4.3, 0], "dreh": 14, "neig": 56, "abstand": 20.5},
+  "fernseher": {"stock": "EG", "name": "TV", "ziel": [0.8, 6.6, 0.7], "dreh": 62, "neig": 32, "abstand": 6}
+ },
+ "aussenkamera": {
+  "ort": [23.5, -17.5, 8.8],
+  "ziel": [7.2, 3.0, 1.7],
+  "brennweite": 35,
+  "sensor": 36,
+  "breite": 1920,
+  "hoehe": 1200
+ },
+ "schilder": {
+  "auto": [13.5, 0.2, 2.75]
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "light.kueche_decke": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Küche Decke",
+   "brightness": 200,
+   "rgb_color": [
+    255,
+    214,
+    170
+   ],
+   "color_mode": "color_temp",
+   "supported_color_modes": [
+    "hs",
+    "color_temp"
+   ]
+  }
+ },
+ "light.wohnzimmer_sofa": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Sofalampe",
+   "supported_color_modes": [
+    "brightness"
+   ]
+  }
+ },
+ "light.esstisch": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Esstisch",
+   "brightness": 120,
+   "rgb_color": [
+    255,
+    180,
+    107
+   ],
+   "supported_color_modes": [
+    "hs",
+    "color_temp"
+   ]
+  }
+ },
+ "light.tv_band": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "TV-Band",
+   "brightness": 255,
+   "rgb_color": [
+    60,
+    80,
+    255
+   ],
+   "supported_color_modes": [
+    "hs",
+    "color_temp"
+   ]
+  }
+ },
+ "light.diele": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Diele"
+  }
+ },
+ "light.gaeste_wc": {
+  "state": "unavailable",
+  "attributes": {
+   "friendly_name": "WC"
+  }
+ },
+ "light.schlafzimmer": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Schlafzimmer"
+  }
+ },
+ "light.bad": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Bad",
+   "brightness": 255,
+   "rgb_color": [
+    255,
+    240,
+    220
+   ]
+  }
+ },
+ "light.mia": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Mia",
+   "brightness": 90,
+   "rgb_color": [
+    255,
+    90,
+    180
+   ]
+  }
+ },
+ "cover.kueche": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Rollo Küche",
+   "current_position": 100,
+   "supported_features": 15,
+   "device_class": "shutter"
+  },
+  "bereich": "kueche"
+ },
+ "cover.wohnen_nord": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Rollo Terrasse",
+   "current_position": 60,
+   "supported_features": 15,
+   "device_class": "shutter"
+  },
+  "bereich": "wohnzimmer"
+ },
+ "cover.wohnen_west": {
+  "state": "closed",
+  "attributes": {
+   "friendly_name": "Rollo West",
+   "current_position": 0,
+   "supported_features": 15,
+   "device_class": "shutter"
+  },
+  "bereich": "wohnzimmer"
+ },
+ "cover.schlafzimmer": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Rollo Schlafzimmer",
+   "current_position": 100,
+   "supported_features": 15,
+   "device_class": "shutter"
+  },
+  "bereich": "schlafzimmer"
+ },
+ "cover.mia": {
+  "state": "open",
+  "attributes": {
+   "friendly_name": "Rollo Mia",
+   "current_position": 35,
+   "supported_features": 15,
+   "device_class": "shutter"
+  },
+  "bereich": "mia"
+ },
+ "lock.haustuer": {
+  "state": "locked",
+  "attributes": {
+   "friendly_name": "Haustür"
+  },
+  "bereich": "diele"
+ },
+ "camera.einfahrt": {
+  "state": "idle",
+  "attributes": {
+   "friendly_name": "Einfahrt",
+   "entity_picture": "/api/camera_proxy/camera.einfahrt?token=abc"
+  }
+ },
+ "binary_sensor.rauchmelder": {
+  "state": "off",
+  "attributes": {
+   "device_class": "smoke",
+   "friendly_name": "Rauchmelder"
+  },
+  "bereich": "diele"
+ },
+ "person.anna": {
+  "state": "home",
+  "attributes": {
+   "friendly_name": "Anna"
+  }
+ },
+ "person.ben": {
+  "state": "not_home",
+  "attributes": {
+   "friendly_name": "Ben"
+  }
+ },
+ "input_boolean.konsole_gesperrt": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Konsole gesperrt"
+  }
+ },
+ "weather.zuhause": {
+  "state": "rainy",
+  "attributes": {
+   "temperature": 6.4,
+   "temperature_unit": "°C",
+   "humidity": 88,
+   "supported_features": 1
+  }
+ },
+ "sun.sun": {
+  "state": "above_horizon",
+  "attributes": {
+   "elevation": 12.5,
+   "azimuth": 190
+  }
+ },
+ "sensor.stromverbrauch": {
+  "state": "743",
+  "attributes": {
+   "unit_of_measurement": "W",
+   "friendly_name": "Stromverbrauch"
+  }
+ },
+ "sensor.strompreis": {
+  "state": "0.2831",
+  "attributes": {
+   "unit_of_measurement": "EUR/kWh",
+   "friendly_name": "Strompreis",
+   "today": [
+    0.31,
+    0.3036,
+    0.2971,
+    0.2907,
+    0.2843,
+    0.2779,
+    0.2714,
+    0.265,
+    0.2586,
+    0.2521,
+    0.2457,
+    0.2393,
+    0.2329,
+    0.1764,
+    0.22,
+    0.2264,
+    0.2329,
+    0.2393,
+    0.2457,
+    0.2521,
+    0.2586,
+    0.265,
+    0.2714,
+    0.2779
+   ],
+   "tomorrow": []
+  }
+ },
+ "sensor.auto_akku": {
+  "state": "64",
+  "attributes": {
+   "unit_of_measurement": "%",
+   "friendly_name": "Auto Akku"
+  }
+ },
+ "device_tracker.auto": {
+  "state": "home",
+  "attributes": {
+   "friendly_name": "Auto"
+  }
+ },
+ "switch.wallbox": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Wallbox"
+  }
+ },
+ "vacuum.robbi": {
+  "state": "docked",
+  "attributes": {
+   "friendly_name": "Robbi",
+   "supported_features": 30524
+  },
+  "bereich": "wohnzimmer"
+ },
+ "light.flur_oben": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Flur oben"
+  }
+ },
+ "switch.kaffeemaschine": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Kaffeemaschine",
+   "device_class": "outlet"
+  },
+  "bereich": "kueche"
+ },
+ "switch.kuehlschrank": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Kühlschrank",
+   "device_class": "outlet"
+  },
+  "bereich": "kueche"
+ },
+ "media_player.fernseher": {
+  "state": "playing",
+  "attributes": {
+   "friendly_name": "Fernseher",
+   "media_title": "Naturfilm",
+   "volume_level": 0.3,
+   "supported_features": 16773,
+   "device_class": "tv"
+  },
+  "bereich": "wohnzimmer"
+ },
+ "climate.wohnzimmer": {
+  "state": "heat",
+  "attributes": {
+   "friendly_name": "Heizung Wohnen",
+   "current_temperature": 21.4,
+   "temperature": 21.5,
+   "target_temp_step": 0.5,
+   "min_temp": 7,
+   "max_temp": 28,
+   "hvac_modes": [
+    "off",
+    "heat",
+    "auto"
+   ],
+   "hvac_action": "heating",
+   "supported_features": 1
+  },
+  "bereich": "wohnzimmer"
+ },
+ "climate.schlafzimmer": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Heizung Schlafzimmer",
+   "current_temperature": 18.2,
+   "temperature": null,
+   "target_temp_step": 0.5,
+   "min_temp": 7,
+   "max_temp": 28,
+   "hvac_modes": [
+    "off",
+    "heat"
+   ],
+   "hvac_action": "off",
+   "supported_features": 1
+  },
+  "bereich": "schlafzimmer"
+ },
+ "sensor.bad_temperatur": {
+  "state": "22.7",
+  "attributes": {
+   "friendly_name": "Bad Temperatur",
+   "device_class": "temperature",
+   "unit_of_measurement": "°C"
+  },
+  "bereich": "bad"
+ },
+ "sensor.bad_feuchte": {
+  "state": "58",
+  "attributes": {
+   "friendly_name": "Bad Luftfeuchte",
+   "device_class": "humidity",
+   "unit_of_measurement": "%"
+  },
+  "bereich": "bad"
+ },
+ "binary_sensor.fenster_bad": {
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Fenster Bad",
+   "device_class": "window"
+  },
+  "bereich": "bad"
+ },
+ "binary_sensor.fenster_kueche": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Fenster Küche",
+   "device_class": "window"
+  },
+  "bereich": "kueche"
+ },
+ "binary_sensor.bewegung_diele": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Bewegung Diele",
+   "device_class": "motion"
+  },
+  "bereich": "diele"
+ },
+ "fan.schlafzimmer": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Ventilator",
+   "percentage": 0,
+   "supported_features": 49
+  },
+  "bereich": "schlafzimmer"
+ },
+ "cover.garage": {
+  "state": "closed",
+  "attributes": {
+   "friendly_name": "Garagentor",
+   "device_class": "garage",
+   "supported_features": 11
+  },
+  "bereich": "technik"
+ },
+ "switch.kaffeemaschine_kindersicherung": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Kaffeemaschine Kindersicherung"
+  },
+  "kategorie": "config",
+  "bereich": "kueche"
+ }
+}

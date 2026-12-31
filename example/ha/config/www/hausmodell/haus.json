@@ -1,0 +1,132 @@
+{
+ "masse": {"breite": 10, "tiefe": 8, "aussenwand": 0.3, "innenwand": 0.12, "schnitt": 1.45, "raumhoehe": 2.5, "geschoss": 2.8},
+ "stockwerke": [
+  {"id": "EG", "name": "Unten", "sauger": true},
+  {"id": "OG", "name": "Oben"}
+ ],
+ "raeume": [
+  {"id": "kueche", "name": "Küche", "stock": "EG", "flaeche": [[0, 0], [4, 0], [4, 4], [0, 4]], "schild": [2.3, 1.0], "lichtzone": "kueche", "bereich": "kueche"},
+  {"id": "wohnen", "name": "Wohnen", "stock": "EG", "flaeche": [[0, 4], [6, 4], [6, 2.5], [10, 2.5], [10, 8], [0, 8]], "schild": [6.6, 7.0], "lichtzone": "wohnen", "bereich": "wohnzimmer"},
+  {"id": "diele", "name": "Diele", "stock": "EG", "flaeche": [[4, 0], [6, 0], [6, 4], [4, 4]], "schild": [5.2, 0.8], "lichtzone": "diele", "bereich": "diele"},
+  {"id": "wc", "name": "WC", "stock": "EG", "flaeche": [[6, 0], [8, 0], [8, 2.5], [6, 2.5]], "schild": [7.0, 0.6], "lichtzone": "wc", "bereich": "gaeste_wc"},
+  {"id": "technik", "name": "Technik", "stock": "EG", "flaeche": [[8, 0], [10, 0], [10, 2.5], [8, 2.5]], "schild": [8.9, 1.3], "lichtzone": "technik", "bereich": "technik"},
+  {"id": "schlafzimmer", "name": "Schlafzimmer", "stock": "OG", "flaeche": [[0, 0], [4, 0], [4, 8], [0, 8]], "schild": [2.2, 2.4], "lichtzone": "schlafzimmer", "bereich": "schlafzimmer"},
+  {"id": "bad", "name": "Bad", "stock": "OG", "flaeche": [[6, 0], [10, 0], [10, 3], [6, 3]], "schild": [7.2, 0.8], "lichtzone": "bad", "bereich": "bad"},
+  {"id": "mia", "name": "Mia", "stock": "OG", "flaeche": [[6, 3], [10, 3], [10, 8], [6, 8]], "schild": [7.4, 6.4], "lichtzone": "mia", "bereich": "mia"},
+  {"id": "flur_oben", "name": "Flur oben", "stock": "OG", "flaeche": [[4, 0], [6, 0], [6, 8], [4, 8]], "schild": [5.1, 5.4], "lichtzone": "flur_oben", "bereich": "flur_oben"}
+ ],
+ "lichtzonen": {
+  "kueche": [[0, 0, 4, 4], [1.1, 4, 3.6, 5.3], [4, 0.3, 5, 1.5]],
+  "wohnen": [[0, 4, 10, 8], [6, 2.5, 10, 4], [1.1, 2.7, 3.6, 4], [5.1, 3, 5.94, 4]],
+  "diele": [[4, 0, 6, 4], [3, 0.3, 4, 1.5], [5.1, 4, 5.94, 5]],
+  "wc": [[6, 0, 8, 2.5]],
+  "technik": [[8, 0, 10, 2.5]],
+  "schlafzimmer": [[0, 0, 4, 8]],
+  "bad": [[6, 0, 10, 3]],
+  "mia": [[6, 3, 10, 8]],
+  "flur_oben": [[4, 0, 6, 8]]
+ },
+ "lampen": [
+  {"entitaet": "light.kueche_decke", "raum": "kueche", "art": "decke", "positionen": [[1.5, 2, 2.4], [2.8, 2, 2.4]], "knopf": [2.15, 2, 0.9]},
+  {"entitaet": "light.wohnzimmer_sofa", "raum": "wohnen", "art": "steh", "positionen": [[9.3, 3.3, 1.5]], "knopf": [9.3, 3.3, 0.9]},
+  {"entitaet": "light.esstisch", "raum": "wohnen", "art": "pendel", "positionen": [[2, 6, 1.7]], "knopf": [2, 6, 0.9]},
+  {"entitaet": "light.tv_band", "raum": "wohnen", "art": "band", "positionen": [[5.2, 5.2, 0.4], [5.2, 6.8, 0.4]], "knopf": [5.2, 6, 0.4]},
+  {"entitaet": "light.diele", "raum": "diele", "art": "decke", "positionen": [[5.5, 2, 2.4]], "knopf": [5.5, 2, 0.9]},
+  {"entitaet": "light.gaeste_wc", "raum": "wc", "art": "decke", "positionen": [[7, 1.2, 2.4]], "knopf": [7, 1.2, 0.9]},
+  {"entitaet": "light.schlafzimmer", "raum": "schlafzimmer", "art": "decke", "positionen": [[2, 4, 2.4]], "knopf": [2, 4, 0.9]},
+  {"entitaet": "light.bad", "raum": "bad", "art": "decke", "positionen": [[8, 1.5, 2.4]], "knopf": [8, 1.5, 0.9]},
+  {"entitaet": "light.mia", "raum": "mia", "art": "decke", "positionen": [[8, 5.5, 2.4]], "knopf": [8, 5.5, 0.9]}
+ ],
+ "dinge": [
+  {"entitaet": "switch.kaffeemaschine", "raum": "kueche", "position": [0.6, 3.0, 0.9]},
+  {"entitaet": "switch.kuehlschrank", "raum": "kueche", "position": [0.6, 3.6, 0.9], "bestaetigen": true},
+  {"entitaet": "cover.kueche", "raum": "kueche", "position": [2.1, 0.5, 0.9]},
+  {"entitaet": "binary_sensor.fenster_kueche", "raum": "kueche", "position": [2.7, 0.5, 0.9]},
+  {"entitaet": "media_player.fernseher", "raum": "wohnen", "position": [5.3, 6.6, 0.7]},
+  {"entitaet": "climate.wohnzimmer", "raum": "wohnen", "position": [4.4, 7.5, 0.5]},
+  {"entitaet": "cover.wohnen_nord", "raum": "wohnen", "position": [7.0, 7.5, 0.9]},
+  {"entitaet": "cover.wohnen_west", "raum": "wohnen", "position": [0.5, 6.0, 0.9]},
+  {"entitaet": "vacuum.robbi", "raum": "wohnen", "position": [9.4, 7.3, 0.1]},
+  {"entitaet": "lock.haustuer", "raum": "diele", "position": [5.0, 0.5, 0.9]},
+  {"entitaet": "binary_sensor.rauchmelder", "raum": "diele", "position": [5.5, 3.2, 0.9]},
+  {"entitaet": "binary_sensor.bewegung_diele", "raum": "diele", "position": [4.6, 3.3, 0.9]},
+  {"entitaet": "cover.garage", "raum": "technik", "position": [9.4, 1.9, 0.9]},
+  {"entitaet": "cover.schlafzimmer", "raum": "schlafzimmer", "position": [2.0, 0.5, 0.9]},
+  {"entitaet": "climate.schlafzimmer", "raum": "schlafzimmer", "position": [0.6, 2.5, 0.5]},
+  {"entitaet": "fan.schlafzimmer", "raum": "schlafzimmer", "position": [3.4, 7.3, 0.6]},
+  {"entitaet": "sensor.bad_temperatur", "raum": "bad", "position": [6.6, 2.6, 0.9]},
+  {"entitaet": "sensor.bad_feuchte", "raum": "bad", "position": [7.4, 2.6, 0.9]},
+  {"entitaet": "binary_sensor.fenster_bad", "raum": "bad", "position": [7.9, 0.5, 0.9]},
+  {"entitaet": "cover.mia", "raum": "mia", "position": [9.5, 5.4, 0.9]}
+ ],
+ "waende": {
+  "EG": [{"von": [4, 0.3], "bis": [4, 3.94]}, {"von": [6, 0.3], "bis": [6, 3.94]}, {"von": [0.3, 4], "bis": [6.06, 4]}, {"von": [6.06, 2.5], "bis": [9.7, 2.5]}, {"von": [8, 0.3], "bis": [8, 2.44]}],
+  "OG": [{"von": [4, 0.3], "bis": [4, 7.7]}, {"von": [6, 0.3], "bis": [6, 7.7]}, {"von": [6.06, 3], "bis": [9.7, 3]}]
+ },
+ "tueren": [
+  {"id": "haustuer", "stock": "EG", "wand": "S", "von": 4.5, "bis": 5.5, "art": "haustuer"},
+  {"id": "durchgang_kueche", "stock": "EG", "wand": "x4", "von": 0.3, "bis": 1.5, "art": "offen"},
+  {"id": "kueche_wohnen", "stock": "EG", "wand": "y4", "von": 1.1, "bis": 3.6, "art": "offen"},
+  {"id": "diele_wohnen", "stock": "EG", "wand": "y4", "von": 5.1, "bis": 5.94, "art": "offen", "annahme": true},
+  {"id": "wc", "stock": "EG", "wand": "x6", "von": 1.45, "bis": 2.25, "art": "tuer", "band": 2.25, "auf": 1},
+  {"id": "technik", "stock": "EG", "wand": "y2.5", "von": 8.2, "bis": 9.0, "art": "tuer", "band": 8.2, "auf": -1},
+  {"id": "schlafzimmer", "stock": "OG", "wand": "x4", "von": 4.1, "bis": 4.9, "art": "tuer", "band": 4.1, "auf": -1},
+  {"id": "bad", "stock": "OG", "wand": "x6", "von": 2.0, "bis": 2.8, "art": "tuer", "band": 2.8, "auf": 1},
+  {"id": "mia", "stock": "OG", "wand": "x6", "von": 3.25, "bis": 4.05, "art": "tuer", "band": 3.25, "auf": 1}
+ ],
+ "fenster": [
+  {"id": "kueche", "stock": "EG", "wand": "S", "von": 1.3, "bis": 2.9, "unten": 0.95, "oben": 2.25},
+  {"id": "wohnen_nord", "stock": "EG", "wand": "N", "von": 5, "bis": 9, "unten": 0.05, "oben": 2.3},
+  {"id": "wohnen_west", "stock": "EG", "wand": "W", "von": 5.4, "bis": 6.6, "unten": 0.9, "oben": 2.25},
+  {"id": "schlafzimmer", "stock": "OG", "wand": "S", "von": 1.2, "bis": 2.8, "unten": 0.9, "oben": 2.25, "annahme": true},
+  {"id": "bad", "stock": "OG", "wand": "S", "von": 7.4, "bis": 8.4, "unten": 1.1, "oben": 2.25, "annahme": true},
+  {"id": "mia", "stock": "OG", "wand": "O", "von": 4.6, "bis": 6.2, "unten": 0.9, "oben": 2.25, "annahme": true},
+  {"id": "nische", "stock": "OG", "wand": "N", "von": 4.4, "bis": 5.6, "unten": 0.9, "oben": 2.25, "annahme": true}
+ ],
+ "rollos": [
+  {"entitaet": "cover.schlafzimmer", "fenster": "schlafzimmer", "name": "Schlafzimmer"},
+  {"entitaet": "cover.mia", "fenster": "mia", "name": "Mia"},
+  {"entitaet": "cover.kueche", "fenster": "kueche", "name": "Küche"},
+  {"entitaet": "cover.wohnen_nord", "fenster": "wohnen_nord", "name": "Terrasse"},
+  {"entitaet": "cover.wohnen_west", "fenster": "wohnen_west", "name": "Wohnen West"}
+ ],
+ "fensterlicht": [
+  {"id": "kueche", "fenster": "kueche", "ort": [2, 2, 1.9], "lampen": ["light.kueche_decke"], "rollo": "cover.kueche"},
+  {"id": "wohnen", "fenster": "wohnen_west", "ort": [2.2, 6, 1.8], "staerke": 2, "lampen": ["light.wohnzimmer_sofa", "light.esstisch", "light.tv_band"], "rollo": "cover.wohnen_west"},
+  {"id": "schlafzimmer", "fenster": "schlafzimmer", "ort": [2, 3.4, 4.8], "lampen": ["light.schlafzimmer"], "rollo": "cover.schlafzimmer"},
+  {"id": "bad", "fenster": "bad", "ort": [7.9, 1.5, 4.8], "staerke": 2.2, "lampen": ["light.bad"]}
+ ],
+ "geraete": {
+  "schloss": "lock.haustuer",
+  "kamera": "camera.einfahrt",
+  "rauch": "binary_sensor.rauchmelder",
+  "personen": ["person.anna", "person.ben"],
+  "konsole": "input_boolean.konsole_gesperrt",
+  "wetter": "weather.zuhause",
+  "sonne": "sun.sun",
+  "verbrauch": "sensor.stromverbrauch",
+  "preis": "sensor.strompreis",
+  "akku": "sensor.auto_akku",
+  "auto": "device_tracker.auto",
+  "wallbox": "switch.wallbox",
+  "sauger": "vacuum.robbi"
+ },
+ "kameraziele": {
+  "EG": {"stock": "EG", "ziel": [5.75, 4.3, 0], "dreh": -14, "neig": 54, "abstand": 18.2},
+  "OG": {"stock": "OG", "ziel": [5.75, 4.3, 0], "dreh": -14, "neig": 54, "abstand": 18.2},
+  "fernseher": {"stock": "EG", "name": "Fernseher", "ziel": [5.6, 5.9, 0.6], "dreh": 58, "neig": 30, "abstand": 5.6},
+  "waschmaschine": {"stock": "EG", "name": "Waschmaschine", "ziel": [9.2, 0.8, 0.5], "dreh": -125, "neig": 50, "abstand": 4.8}
+ },
+ "aussenkamera": {
+  "ort": [-7.8, -19.5, 8.6],
+  "ziel": [3.9, 3.2, 3.7],
+  "brennweite": 35,
+  "sensor": 36,
+  "breite": 1920,
+  "hoehe": 1200
+ },
+ "schilder": {
+  "schloss": [5.0, -0.1, 2.75],
+  "auto": [-2.7, 2.8, 2.1]
+ }
+}

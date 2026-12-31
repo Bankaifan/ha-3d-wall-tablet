@@ -1,0 +1,24 @@
+{
+ "resources": [
+  {
+   "url": "/local/hausmodell/karte.js?v=bcd40f009c",
+   "type": "module"
+  }
+ ],
+ "config": {
+  "title": "Hausmodell",
+  "views": [
+   {
+    "type": "panel",
+    "path": "start",
+    "title": "Start",
+    "cards": [
+     {
+      "type": "custom:hausmodell-karte",
+      "pin": "1234"
+     }
+    ]
+   }
+  ]
+ }
+}

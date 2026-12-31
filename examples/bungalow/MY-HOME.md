@@ -1,0 +1,23 @@
+# My home (fictional test house)
+
+- Tablet: wall-mounted Android tablet, 1280×800 CSS pixels
+- Users: the Example family, two adults
+- Language of all on-screen text: English
+- House exterior: single-storey bungalow, 12 m east-west, 9 m north-south, white render, dark grey gable roof (ridge runs east-west, 25° pitch, 0.5 m overhang), front door dark green on the south side, anthracite window frames, open carport on the east side (3 m wide, 6 m deep, flat roof, four posts), silver car in it, 12 solar panels (2 rows of 6) on the south roof
+- Surroundings: flat meadow, a street to the south, a few trees
+- View of the house: from the south-east, at an angle on front door and carport
+- Floor plan (origin south-west corner, x east, y north, outer walls 0.36, inner walls 0.12, ceiling 2.5 m):
+  - Hall x 5-7, y 0-5. Front door 1 m wide in the south wall, centered at x 6
+  - Bedroom x 0-5, y 0-4, door to hall, opens into the bedroom, hinge at the north end
+  - Bathroom x 7-12, y 0-3, door to hall, opens into the bathroom
+  - Office x 7-12, y 3-5, door to hall
+  - Living and kitchen x 0-12, y 5-9, plus x 0-5, y 4-5. Open passage 1.4 m from the hall
+  - Windows: bedroom south 1.6 m; bathroom south 0.9 m, sill 1.3 m; office east 1.4 m; living north 3.5 m wide glass front to the floor, centered at x 3; kitchen north 1.6 m, centered at x 9.5
+  - Furniture: double bed in the bedroom with headboard on the west wall; shower, sink and toilet in the bathroom; desk under the office window; kitchen along the east wall and a 2 m island; dining table for four around x 6.5, y 7.5; sofa facing west at x 3, TV on the west wall
+- Rooms: Bedroom, Hall, Bathroom, Office, Living
+- Lamps: light.bedroom (ceiling), light.hall (ceiling, two light points), light.bathroom (ceiling), light.office_desk (floor lamp next to the desk), light.dining (pendant above the table), light.kitchen (LED strip along the kitchen), light.sofa (floor lamp, exact place unknown)
+- Pages: rooms, blinds, energy
+- Existing dashboard: none
+- What must never happen by accident: closing all blinds
+- PIN: nothing
+- Devices: blinds bedroom, office, living (cover.bedroom, cover.office, cover.living), power sensor.house_power, price sensor.power_price, car battery sensor.car_battery, car position device_tracker.car, wallbox switch.wallbox, weather.home, sun.sun, vacuum.robo (docked, rooms mapped to areas bedroom, hall, office, living). No door lock, no cameras, no smoke alarm.
