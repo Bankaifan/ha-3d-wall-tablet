@@ -83,7 +83,7 @@ A page for setting things up, separate from the dashboard and not in `www/`: as 
 
 ## Start screen
 - Angled aerial view of the house, pre-rendered with Blender (Cycles). One scene, fixed camera, variants for season and light: spring, summer, autumn, winter and snow, each by day, overcast and at night.
-- Changing things as separate layers with transparency: the car only when it's there, lit windows matching the lamps behind them, festive lights only within the given dates. Render them in the same scene so shadows and edges match.
+- Changing things as separate layers with transparency: the car only when it's there (parked the other way round if its compass heading says so), lit windows matching the lamps behind them, festive lights only within the given dates. Render them in the same scene so shadows and edges match.
 - Season from the date, light from sun position and weather, snow only with real snow or with frost plus precipitation. Rain, snowfall and fog lightly animated on a canvas.
 - If there is something special in the surroundings, it may move, such as trains on a bridge. Build such things beyond the edge of the image, otherwise a gap appears there. Use times only from verified sources and mark estimated ones as estimated.
 - Only the essentials on the image: clock, date, weather, notices that matter right now, and a bar at the bottom with at most four destinations. Labels sit directly on the object, such as the lock on the front door.

@@ -256,7 +256,22 @@
  "device_tracker.auto": {
   "state": "home",
   "attributes": {
-   "friendly_name": "Auto"
+   "friendly_name": "Auto",
+   "heading": 180
+  }
+ },
+ "binary_sensor.auto_fahrertuer": {
+  "state": "off",
+  "attributes": {
+   "friendly_name": "Auto Fahrertür",
+   "device_class": "door"
+  }
+ },
+ "cover.auto_kofferraum": {
+  "state": "closed",
+  "attributes": {
+   "friendly_name": "Auto Kofferraum",
+   "supported_features": 3
   }
  },
  "switch.wallbox": {

@@ -47,9 +47,11 @@ export function start(c) {
   return `<div class="uhr" data-k="uhr"><div class="zeit">${zeit(o)}</div><div class="datum">${T.datum(o.wochentag, o.tag, T.monate[o.monat - 1])}</div>${g.wetter ? `<div class="wetter">${symbol(tot(w) ? 'wolke' : WETTER[w.state] || 'wolke')}<b>${grad(t)}</b><span class="kurz">${tot(w) ? totText(w) : T.wetter[w.state] || '–'}</span></div>${mw ? `<div class="leise kurz">${T.morgen(mw, lo === null ? grad(hi) : T.temperaturen(grad(lo), grad(hi)))}</div>` : ''}` : ''}</div>
   <div class="hinweise" data-k="hinweise">${hinweise(c).map(([x, sy, z, k]) => taste('h_' + x, 'seite', {arg: z, sym: sy, text: x, klasse: k})).join('')}</div>
   ${g.schloss && sch.schloss ? taste('sch_tuer', 'seite', {arg: 'sicherheit', sym: zeichen, text: schloss, klasse: 'schild ' + (offen ? 'offen' : ''), sig: '', label: `${T.haustuer}: ${schloss}`, extra: `style="left:${sch.schloss[0]}px;top:${sch.schloss[1]}px"`}) : ''}
-  ${g.akku && sch.auto && c.autoDa ? taste('sch_auto', 'seite', {arg: 'energie', sym: 'auto', text: ladung(a), klasse: 'schild', sig: '', label: `${T.auto}: ${ladung(a)}`, extra: `style="left:${sch.auto[0]}px;top:${sch.auto[1]}px"`}) : ''}
+  ${(g.akku || c.autoOffen.length) && sch.auto && c.autoDa ? taste('sch_auto', 'seite', {arg: 'energie', sym: 'auto', text: offenText(c) || ladung(a), klasse: 'schild ' + (c.autoOffen.length ? 'offen' : ''), sig: '', label: `${T.auto}: ${offenText(c) || ladung(a)}`, extra: `style="left:${sch.auto[0]}px;top:${sch.auto[1]}px"`}) : ''}
   ${leiste(c, false)}`;
 }
+/** Offene Türen und Klappen am Auto */
+const offenText = c => c.autoOffen.length > 1 ? T.autoOffenN(c.autoOffen.length) : c.autoOffen.length ? T.autoOffen(c.autoOffen[0].name) : '';
 const ladung = e => { const n = tot(e) ? null : zahl(e.state); return n === null ? totText(e) : T.prozent(komma(Math.round(n))); };
 
 function lampenzeile(c, l) {
@@ -137,10 +139,10 @@ function kurve(c, p) {
 }
 export function energie(c) {
   const g = c.g, v = c.z(g.verbrauch), pe = c.z(g.preis), a = c.z(g.akku), w = c.z(g.wallbox), au = c.z(g.auto), vn = tot(v) ? null : zahl(v.state), pn = tot(pe) ? null : zahl(pe.state), p = preisTag(c), ak = tot(a) ? null : zahl(a.state), wt = tot(w), ein = w?.state === 'on', kw = v?.attributes?.unit_of_measurement === 'kW';
-  const watt = vn === null ? null : kw ? vn * 1000 : vn, autoText = tot(au) ? fehlt(au) ? T.autoTot : `${T.auto} –` : au.state === 'home' ? T.autoDa : T.autoWeg;
+  const watt = vn === null ? null : kw ? vn * 1000 : vn, autoText = c.autoOffen.length ? `<span class="warntext">${esc(T.autoOffen(c.autoOffen.map(o => o.name).join(', ')))}</span>` : tot(au) ? fehlt(au) ? T.autoTot : `${T.auto} –` : au.state === 'home' ? T.autoDa : T.autoWeg;
   const jetzt = (g.verbrauch ? `<div><div class="leise">${T.verbrauch}</div>${watt === null ? `<h2>${totText(v)}</h2>` : `<div class="gross">${Math.abs(watt) >= 10000 ? komma(watt / 1000, 1) + ' kW' : komma(Math.round(watt)) + ' W'}</div>`}</div>` : '') + (g.preis ? `<div><div class="leise">${T.preisJetzt}</div>${pn === null ? `<h2>${totText(pe)}</h2>` : `<div class="gross">${ct(pn * 100)}</div><div class="leise">${T.jeKwh}</div>`}</div>` : '');
   const noch = p?.vorbei && p.rest === p.liste[p.i], titel = !p ? '' : p.laeuft ? T.jetztGuenstig : noch ? T.guenstigBis(T.volleUhr(uhr(p.rest.bis))) : p.vorbei ? T.wiederGuenstig(spanne(p.rest)) : T.amGuenstigsten(spanne(p.tief));
-  const auto = (g.akku || g.auto ? `${symbol('auto')}<div style="min-width:170px">${g.akku ? `<div class="leise">${g.auto ? autoText : T.auto}</div><h2>${ak === null ? totText(a) : T.geladen(ladung(a))}</h2>` : `<h2>${autoText}</h2>`}</div>${g.akku ? `<div class="akku"><i style="width:${ak === null ? 0 : Math.min(100, Math.max(0, ak))}%"></i></div>` : ''}` : symbol('stecker'))
+  const auto = (g.akku || g.auto ? `${symbol('auto')}<div style="min-width:170px;max-width:360px">${g.akku ? `<div class="leise">${g.auto ? autoText : T.auto}</div><h2>${ak === null ? totText(a) : T.geladen(ladung(a))}</h2>` : `<h2>${autoText}</h2>`}</div>${g.akku ? `<div class="akku"><i style="width:${ak === null ? 0 : Math.min(100, Math.max(0, ak))}%"></i></div>` : ''}` : symbol('stecker'))
     + (g.wallbox ? `<div style="min-width:150px"><div class="leise">${T.wallbox}</div><b>${wt ? totText(w) : ein ? T.an : w.state === 'off' ? T.aus : '–'}</b></div>${taste('wallbox', 'wallbox', {text: wt ? '–' : ein ? T.ausschalten : T.einschalten, sym: 'stecker', klasse: ein ? 'an' : '', aus: wt})}` : '');
   return `${kopf(c, T.seiten.energie)}<main class="energie ${g.preis ? '' : 'ohnepreis'}" data-k="energie">${jetzt ? `<div class="karte jetzt" data-k="e_j">${jetzt}</div>` : ''}
   ${g.preis ? `<div class="karte kurve" data-k="e_k">${p ? `<h2 class="kurz">${titel}</h2>${p.vorbei ? `<div class="leise kurz">${T.warGuenstig(spanne(p.tief), ct(p.tief.ct))}</div>` : ''}${kurve(c, p)}` : `<h2>${T.preisHeute}</h2><p class="leise">${tot(pe) ? totText(pe) : T.keinePreise}</p>`}</div>` : ''}

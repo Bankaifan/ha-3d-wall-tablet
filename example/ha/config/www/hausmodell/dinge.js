@@ -1,6 +1,6 @@
 /* Andere Geräte als Lampen: Art, Symbol, Text und erlaubte Dienste kommen allein aus Domain, device_class und Zustand. */
-import {T} from './texte.js?v=bcd40f009c';
-import {esc, tot, totText, zahl, komma, name} from './werte.js?v=bcd40f009c';
+import {T} from './texte.js?v=346510bf0f';
+import {esc, tot, totText, zahl, komma, name} from './werte.js?v=346510bf0f';
 
 /** Gruppe und Symbol des Filters */
 export const GRUPPEN = [['licht', 'lampe'], ['geraet', 'stecker'], ['rollo', 'rollos'], ['klima', 'thermo'], ['sicher', 'sicherheit']];

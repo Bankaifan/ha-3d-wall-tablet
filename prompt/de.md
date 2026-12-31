@@ -82,7 +82,7 @@ Eine Seite zum Einrichten, getrennt vom Dashboard und nicht in `www/`: als priva
 
 ## Startseite
 - Schrägansicht des Hauses aus der Luft, mit Blender (Cycles) vorab gerechnet. Eine Szene, feste Kamera, Varianten für Jahreszeit und Licht: Frühling, Sommer, Herbst, Winter und Schnee, jeweils Tag, trüb und Nacht.
-- Veränderliches als eigene Ebenen mit Transparenz: Auto nur, wenn es da ist, erleuchtete Fenster passend zu den Lampen dahinter, Festbeleuchtung nur im genannten Zeitraum. Rechne sie in derselben Szene, damit Schatten und Kanten stimmen.
+- Veränderliches als eigene Ebenen mit Transparenz: Auto nur, wenn es da ist (andersherum eingeparkt, wenn sein Kompass das meldet), erleuchtete Fenster passend zu den Lampen dahinter, Festbeleuchtung nur im genannten Zeitraum. Rechne sie in derselben Szene, damit Schatten und Kanten stimmen.
 - Jahreszeit aus dem Datum, Licht aus Sonnenstand und Wetter, Schnee nur bei echtem Schnee oder Frost mit Niederschlag. Regen, Schneefall und Nebel leicht animiert auf einem Canvas.
 - Gibt es in der Umgebung etwas Besonderes, darf es sich bewegen, etwa Züge auf einer Brücke. Baue solche Dinge über den Bildrand hinaus, sonst entsteht dort eine Lücke. Zeiten nur aus belegten Quellen, geschätzte als geschätzt kennzeichnen.
 - Auf dem Bild nur das Nötige: Uhr, Datum, Wetter, Hinweise, die gerade zählen, und unten eine Leiste mit höchstens vier Zielen. Schilder direkt am Objekt, etwa das Schloss an der Haustür.

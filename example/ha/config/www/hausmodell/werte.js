@@ -1,5 +1,5 @@
 /* Kleine Helfer rund um Zustände, Zahlen und Zeit. */
-import {T} from './texte.js?v=bcd40f009c';
+import {T} from './texte.js?v=346510bf0f';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 /** fehlend oder unavailable */
 export const fehlt = e => !e || e.state === 'unavailable' || e.state == null;

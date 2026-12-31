@@ -309,8 +309,9 @@ if __name__ == '__main__':
     raender = {}
     for jz in ZEITEN:
         t0 = time.time(); S = bau(jz); s = bpy.context.scene; s.render.resolution_x = H['aussenkamera']['breite']; s.render.resolution_y = H['aussenkamera']['hoehe']; bpy.context.view_layer.update(); print('Szene', jz, round(time.time()-t0, 1), 's', flush=True)
-        def sicht(auto=False, kette=False, raum=None, staerke=0):
+        def sicht(auto=False, kette=False, raum=None, staerke=0, gedreht=False):
             for o in [S['auto'], *S['auto'].children]: o.hide_render = not auto
+            S['auto'].rotation_euler.z = math.pi*gedreht   # andersherum eingeparkt
             S['kette'].hide_render = not kette
             for n, l in S['licht'].items(): l.energy = staerke if n == raum else 0
         ar = rahmen([(x, y, z) for x in (-3.6, -1.6) for y in (1, 4.8) for z in (0, 1.6)], .02, .02, .05, .03)
@@ -319,11 +320,11 @@ if __name__ == '__main__':
         for f in H['fensterlicht']:
             q = next(w for w in H['fenster'] if w['id'] == f['fenster']); z = GH*[x['id'] for x in H['stockwerke']].index(q['stock']); e = [{'S': (u, 0), 'N': (u, T), 'W': (0, u), 'O': (B, u)}[q['wand']] for u in (q['von'], q['bis'])]
             fr[f['id']] = rahmen([(a, b, z+c) for a, b in e for c in (q['unten'], q['oben'])], .015, .02, .015, .06 if z == 0 else .03)
-        raender = {'auto': ar, 'kette': kr, **fr}; SK == 1 and json.dump(raender, open(OUT+'raender.json', 'w'))
+        raender = {'auto': ar, 'auto_gedreht': ar, 'kette': kr, **fr}; SK == 1 and json.dump(raender, open(OUT+'raender.json', 'w'))
         for li in LICHTER:
             licht(S, jz, li); p = f'{OUT}{"" if SK == 1 else "entwurf_"}{jz}_{li}'
             if 'basis' in NUR: sicht(); rechne(p+'.png', SPP)
-            if 'auto' in NUR: sicht(auto=True); rechne(p+'__auto.png', SPP, ar)
+            if 'auto' in NUR: sicht(auto=True); rechne(p+'__auto.png', SPP, ar); sicht(auto=True, gedreht=True); rechne(p+'__auto_gedreht.png', SPP, ar)
             if 'fenster' in NUR and li != 'tag':
                 for n in fr: sicht(raum=n, staerke=(75 if li == 'nacht' else 170)*STAERKE.get(n, 1)); rechne(f'{p}__f_{n}.png', SPP*2, fr[n])
             if 'weihnacht' in NUR and jz in ('winter', 'schnee'): sicht(kette=True); rechne(p+'__kette.png', SPP, kr)

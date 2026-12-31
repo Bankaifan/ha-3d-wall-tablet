@@ -1,5 +1,5 @@
 /* Welches Bild passt gerade, und was bewegt sich darauf (Regen, Schnee, Nebel, Glitzern auf dem See). */
-import {zahl, tot} from './werte.js?v=bcd40f009c';
+import {zahl, tot} from './werte.js?v=346510bf0f';
 const NASS = ['rainy', 'pouring', 'hail', 'snowy', 'snowy-rainy', 'lightning-rainy'], TRUEB = [...NASS, 'cloudy', 'fog', 'lightning', 'exceptional'];
 
 /** {zeit, licht, wetter, lichter} aus Datum, Sonne und Wetter */

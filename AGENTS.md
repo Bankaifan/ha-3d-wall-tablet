@@ -19,6 +19,7 @@ The user is probably not a programmer. Answer in their language and in plain wor
 4. **Check the plan** for contradictions: doors next to stairs and furniture, rooms without access, blinds without a window. Ask all questions at once.
 5. **Describe the house** in `quelle/haus.json`. Guess no positions: leave unknown lamps out, the workshop lists them. Leave `dinge` (other devices) empty, the user picks them in the workshop. Leave out of `geraete` what doesn't exist, its cards and empty pages disappear on their own. Set `sprache`.
 6. **Furniture and exterior** in `bau/innen.py` and `bau/aussen.py` (see below). `examples/bungalow/` has tested code for a gable roof, solar panels, a carport, a street and a single level. Take what fits.
+   If the car integration reports a heading or open doors, fill in `fahrzeug` (`docs/house-json.md`). A page with the user's own 3D car model is optional, see `examples/car-page/README.md`.
 7. **Show drafts** and get corrections before you render for hours:
    ```
    python3 bau/innen.py 4 512 && python3 bau/packen.py netze
@@ -53,6 +54,7 @@ If you can publish private pages with storage you can read (artifacts, for examp
 | Language of the interface | `quelle/haus.json`, `sprache` (`de`, `en`) | no |
 | Wording, another language | `quelle/texte.js`, for dashboard and workshop | no |
 | Entities (lock, vacuum, price, car …) | `quelle/haus.json`, `geraete` | no |
+| Parking direction, open doors of the car | `quelle/haus.json`, `fahrzeug` | no, if the exterior was rendered with this version |
 | Walls, doors, windows, levels | `quelle/haus.json` | interior and exterior |
 | Furniture, floors, stairs | `bau/innen.py`: one function per level, listed in `STOCK` | interior |
 | Roof, facade, front door, car, garden, surroundings | `bau/aussen.py`: function `bau`, bounding boxes for car and light chain in the main part | exterior |

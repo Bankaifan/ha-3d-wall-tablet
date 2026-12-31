@@ -166,6 +166,7 @@ Kopier die Fehlermeldung oder beschreib, was du siehst, und gib es der KI. Das k
 
 - **Viele Geräte:** Bis zu 12 Knöpfe je Stockwerk sind immer zu sehen. Sind es mehr, zeigt die Übersicht Lampen und was gerade aktiv ist. Der Rest erscheint, wenn du einen Raum oder einen Filter antippst.
 - **Was du nicht hast, taucht nicht auf:** Ohne Türschloss, Kamera oder Auto verschwinden deren Felder, und leere Seiten gleich mit.
+- **Ein vernetztes Auto zeigt mehr:** Meldet dein Auto seine Himmelsrichtung, siehst du im Bild, ob es vorwärts oder rückwärts eingeparkt ist. Eine offene Tür oder ein offener Kofferraum steht auf der Startseite.
 - **Schutz vor Versehen:** Das Aufschließen der Haustür, Garagentore und alles, was du mit „Erst nach zweitem Tipp schalten“ markierst (Kühlschrank, Router …), brauchen zwei getrennte Tipps. Aufschließen geht nur auf der Seite „Sicherheit“, im Puppenhaus lässt sich die Tür nur abschließen.
 - **Sprache:** Dashboard und Werkstatt gibt es auf Deutsch und Englisch. In der Werkstatt schaltest du oben rechts um, fürs Dashboard sag der KI, welche du willst.
 - **Die PIN hält Kinder ab, keine Einbrecher.** Jedes Gerät, das das Dashboard öffnen kann, kann sie auch auslesen.
@@ -193,6 +194,7 @@ Für ein eigenes Haus: genau Python 3.13, `pip install -r requirements.txt` (ent
 | `docs/house-json.md` | Beschreibung der Datei, in der das Haus steht (Englisch) |
 | `example/` | Vollständiges Haus: Quellcode, Blender-Skripte, Werkstatt, nachgestelltes Home Assistant, Tests |
 | `examples/bungalow/` | Zweites Haus als Vorlage für Satteldach, Solarmodule, Carport und ein einzelnes Stockwerk |
+| `examples/car-page/` | Auf Wunsch: das eigene Auto als drehbares 3D-Modell, dessen Türen, Kofferraum und Lichter den Sensoren folgen. Das Modell bringst du mit |
 | `my-home/` | Platz für dein Material, Vorlage und Geräteexport |
 | `prompt/` | Die ganze Idee als einzelner Prompt, [Deutsch](prompt/de.md) und [Englisch](prompt/en.md), für eine KI ohne diesen Ordner. Sie fängt dann bei null an, das dauert deutlich länger |
 

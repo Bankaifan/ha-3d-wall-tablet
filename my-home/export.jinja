@@ -1,7 +1,7 @@
 {%- set ns = namespace(e=[], a={}) -%}
 {%- set arten = ['light','switch','cover','climate','fan','media_player','lock','vacuum','humidifier','water_heater','scene','input_boolean','camera','weather','person','device_tracker','sun','sensor','binary_sensor'] -%}
 {%- set klassen = ['temperature','humidity','carbon_dioxide','pm25','power','monetary','battery','window','door','opening','garage_door','motion','occupancy','presence','smoke','gas','carbon_monoxide','moisture'] -%}
-{%- set merkmale = ['friendly_name','device_class','unit_of_measurement','supported_features','supported_color_modes','current_position','temperature','current_temperature','hvac_modes','min_temp','max_temp','target_temp_step','entity_id'] -%}
+{%- set merkmale = ['friendly_name','device_class','unit_of_measurement','supported_features','supported_color_modes','current_position','temperature','current_temperature','hvac_modes','min_temp','max_temp','target_temp_step','entity_id','heading'] -%}
 {%- for s in states if s.domain in arten and (s.domain not in ['sensor','binary_sensor'] or s.attributes.device_class in klassen) -%}
 {%- set g = device_id(s.entity_id) -%}
 {%- set m = namespace(x={}) -%}

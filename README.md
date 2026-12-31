@@ -166,6 +166,7 @@ Copy the error or describe what you see, and tell the AI. These come up most oft
 
 - **Many devices:** Up to 12 buttons per level are always visible. With more, the overview shows lamps and whatever is active. The rest appears when you tap a room or a filter.
 - **What you don't have doesn't show up:** Without a front door lock, camera or car, their cards disappear, and empty pages with them.
+- **A connected car shows more:** If your car reports its compass heading, the picture shows whether it is parked forwards or backwards. An open door or trunk is named on the start screen.
 - **Protection against accidents:** Unlocking the front door, garage doors and everything you mark with "only switch after a second tap" (fridge, router …) need two separate taps. Unlocking works only on the "Security" page, in the dollhouse the door can only be locked.
 - **Language:** The dashboard and workshop come in English and German. In the workshop you switch at the top right, for the dashboard tell the AI which one you want.
 - **The PIN keeps children out, not burglars.** Every device that can open the dashboard can also read the PIN.
@@ -193,6 +194,7 @@ For building your own: exactly Python 3.13, `pip install -r requirements.txt` (i
 | `docs/house-json.md` | Reference for the file that describes the house |
 | `example/` | Complete house: source, Blender scripts, workshop, simulated Home Assistant, tests |
 | `examples/bungalow/` | Second house as a template for gable roof, solar panels, carport and a single level |
+| `examples/car-page/` | Optional: your own car as a rotatable 3D model with doors, trunk and lights that follow its sensors. You supply the model |
 | `my-home/` | Place for your material, template and device export |
 | `prompt/` | The whole idea as a single prompt, [English](prompt/en.md) and [German](prompt/de.md), for an AI without this folder. It then starts from scratch, which takes much longer |
 

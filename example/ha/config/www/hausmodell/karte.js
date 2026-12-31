@@ -1,20 +1,20 @@
 /* Hausmodell-Karte: Zustand, Tipps, Dienste. Darstellung liegt in seiten.js, himmel.js, innen3d.js. */
-import {T, setzeSprache} from './texte.js?v=bcd40f009c';
-import {tot, zahl, ortszeit, esc, name} from './werte.js?v=bcd40f009c';
-import {CSS, FARBE, ladeSchrift} from './gestaltung.js?v=bcd40f009c';
-import * as S from './seiten.js?v=bcd40f009c';
-import {lage, bildname, Himmel} from './himmel.js?v=bcd40f009c';
-import * as G from './dinge.js?v=bcd40f009c';
-import {Innenansicht, entzerre, naechster} from './innen3d.js?v=bcd40f009c';
+import {T, setzeSprache} from './texte.js?v=346510bf0f';
+import {tot, zahl, ortszeit, esc, name} from './werte.js?v=346510bf0f';
+import {CSS, FARBE, ladeSchrift} from './gestaltung.js?v=346510bf0f';
+import * as S from './seiten.js?v=346510bf0f';
+import {lage, bildname, Himmel} from './himmel.js?v=346510bf0f';
+import * as G from './dinge.js?v=346510bf0f';
+import {Innenansicht, entzerre, naechster} from './innen3d.js?v=346510bf0f';
 
-const V = 'bcd40f009c', BASIS = new URL('.', import.meta.url).href;
+const V = '346510bf0f', BASIS = new URL('.', import.meta.url).href;
 const SPERRE = 600, FENSTER = 5000, RUHE = 5 * 60000, PIN_PAUSE = 60000, PIN_MAX = 5, MINI = {breite: 236, hoehe: 176, rechts: 16, oben: 12};
 const lager = new Map();
 /** Datei einmal je Seite laden; Fehler nicht merken */
 const lade = (url, art, o) => { if (!lager.has(url)) lager.set(url, fetch(url, o).then(r => { if (!r.ok) throw new Error(String(r.status)); return r[art](); }).catch(e => { lager.delete(url); throw e; })); return lager.get(url); };
 
 /** Was in haus.json fehlen darf, leer ergänzen. Ohne Sauger fährt auf keinem Stockwerk einer. */
-const vollstaendig = h => ({lampen: [], dinge: [], rollos: [], fensterlicht: [], schilder: {}, ...h, geraete: {...h.geraete, personen: h.geraete?.personen || []}, stockwerke: h.stockwerke.map(s => ({...s, sauger: !!(s.sauger && h.geraete?.sauger)}))});
+const vollstaendig = h => ({fahrzeug: {}, lampen: [], dinge: [], rollos: [], fensterlicht: [], schilder: {}, ...h, geraete: {...h.geraete, personen: h.geraete?.personen || []}, stockwerke: h.stockwerke.map(s => ({...s, sauger: !!(s.sauger && h.geraete?.sauger)}))});
 
 /** Neues HTML in vorhandene Elemente einarbeiten, damit Tasten unter dem Finger dieselben bleiben */
 function einarbeiten(ziel, html) { const t = document.createElement('template'); t.innerHTML = html; kinder(ziel, t.content); }
@@ -66,7 +66,7 @@ class HausmodellKarte extends HTMLElement {
     ladeSchrift(`${BASIS}schrift.woff2?v=${V}`);
     try {
       const [roh, man] = await Promise.all([this._k?.haus || lade(`${BASIS}haus.json?v=${V}`, 'json', {cache: 'no-cache'}), lade(`${BASIS}manifest.json?v=${V}`, 'json')]); if (runde !== this._runde) return;
-      const haus = this._haus = vollstaendig(roh); this._man = man; this._z.stock ??= haus.stockwerke[0].id; const g = haus.geraete; this._ids = [...haus.lampen.map(l => l.entitaet), ...haus.rollos.map(l => l.entitaet), ...haus.dinge.map(d => d.entitaet), ...Object.values(g).flat()]; this._himmel.see = man.see; this._zeichne(); this._wetterabo();
+      const haus = this._haus = vollstaendig(roh); this._man = man; this._z.stock ??= haus.stockwerke[0].id; const g = haus.geraete; this._ids = [...haus.lampen.map(l => l.entitaet), ...haus.rollos.map(l => l.entitaet), ...haus.dinge.map(d => d.entitaet), ...(haus.fahrzeug.offen || []).map(o => o.entitaet), ...Object.values(g).flat()]; this._himmel.see = man.see; this._zeichne(); this._wetterabo();
       this._bilder = await lade(`${BASIS}${man.dateien.bilder.name}?v=${man.dateien.bilder.v}`, 'arrayBuffer'); if (runde === this._runde) this._zeichne();
     } catch { if (runde === this._runde) { this._meldung(this._t().hausLaedtNicht); this._nochmal = Date.now() + 10000; } }
   }
@@ -75,8 +75,10 @@ class HausmodellKarte extends HTMLElement {
   _kontext() {
     const h = this._hass, st = h?.states || {}, B = this.clientWidth || 1280, H = this.clientHeight || 800, haus = this._haus, z = this._z, g = haus.geraete, zone = h?.config?.time_zone || 'Europe/Berlin', ort = ortszeit(new Date(), zone), areas = h?.areas && Object.keys(h.areas).length ? h.areas : null, p = pinStand.lies(), rest = Math.max(0, Math.ceil((p.bis - Date.now()) / 1000));
     const c = {haus, g, breite: B, hoehe: H, z: id => Object.hasOwn(st, id) ? st[id] : null, ort, ...z, lage: lage(ort, st[g.sonne], st[g.wetter]), vorhersage: this._vorhersage, sicher: this._sicher && !this._abgelaufen(this._sicher) ? this._sicher.arg : null, scharf: this._scharf !== null && this._scharf !== undefined, zug: this._zug?.pos != null ? this._zug : null, saugbar: r => r.bereich && (!areas || !!areas[r.bereich]), url: p => h?.hassUrl ? h.hassUrl(p) : p, kameraZeit: this._kameraZeit || 0, kameraWeg: this._kameraWeg, pin: {laenge: this._ziffern?.length || 0, fehler: this._pinFehler, rest: PIN_MAX - p.n, gesperrt: rest, fehlt: !this._pin}};
-    c.autoDa = c.z(g.auto)?.state === 'home'; c.schilder = this._schilder(); return c;
+    c.autoDa = c.z(g.auto)?.state === 'home'; c.autoOffen = (haus.fahrzeug.offen || []).filter(o => ['on', 'open', 'opening', 'closing'].includes(c.z(o.entitaet)?.state)); c.autoGedreht = this._gedreht(haus.fahrzeug.kompass, c.z(g.auto)?.attributes?.heading); c.schilder = this._schilder(); return c;
   }
+  /** Vorwärts oder rückwärts eingeparkt? Ohne Kompass gilt die letzte bekannte Stellung. */
+  _gedreht(bild, jetzt) { if (typeof bild === 'number' && typeof jetzt === 'number') this._dreh = Math.abs(((jetzt - bild) % 360 + 540) % 360 - 180) > 90; return !!this._dreh; }
   _schilder() { // Punkte aus haus.json mit derselben Kamera wie in Blender auf den Schirm
     const k = this._haus.aussenkamera, B = this.clientWidth || 1280, H = this.clientHeight || 800, m = Math.max(B / k.breite, H / k.hoehe), v = k.ziel.map((x, i) => x - k.ort[i]), L = Math.hypot(...v), f = v.map(x => x / L), rl = Math.hypot(f[0], f[1]), r = [f[1] / rl, -f[0] / rl, 0], o = [r[1] * f[2], -r[0] * f[2], r[0] * f[1] - r[1] * f[0]], F = k.brennweite / k.sensor * k.breite;
     return Object.fromEntries(Object.entries(this._haus.schilder).map(([n, p]) => { const d = p.map((x, i) => x - k.ort[i]), t = (a) => a[0] * d[0] + a[1] * d[1] + a[2] * d[2], w = t(f); return [n, [Math.round(B / 2 + t(r) / w * F * m), Math.round(H / 2 - t(o) / w * F * m)]]; }));
@@ -99,7 +101,7 @@ class HausmodellKarte extends HTMLElement {
     Object.assign(e.szene.style, {width: k.breite * m + 'px', height: k.hoehe * m + 'px', left: (B - k.breite * m) / 2 + 'px', top: (H - k.hoehe * m) / 2 + 'px'});
     this._himmel.setze(c.lage.fall, c.lage.licht, c.seite === 'start' && !document.hidden); const T = this._man.teile; if (!this._bilder) return;
     const n = bildname(c.lage, x => !!T[x]); if (!n) return; const url = x => { if (!this._urls.has(x)) this._urls.set(x, URL.createObjectURL(new Blob([new Uint8Array(this._bilder, T[x].ab, T[x].laenge)], {type: T[x].typ}))); return this._urls.get(x); };
-    const lagen = []; for (const f of c.haus.fensterlicht) if (f.lampen.some(l => c.z(l)?.state === 'on') && !(f.rollo && S.rolloPos(c.z(f.rollo)) === 0)) lagen.push(`${n}__f_${f.id}`); if (c.lage.weihnacht) lagen.push(`${n}__kette`); if (c.autoDa) lagen.push(`${n}__auto`);
+    const lagen = []; for (const f of c.haus.fensterlicht) if (f.lampen.some(l => c.z(l)?.state === 'on') && !(f.rollo && S.rolloPos(c.z(f.rollo)) === 0)) lagen.push(`${n}__f_${f.id}`); if (c.lage.weihnacht) lagen.push(`${n}__kette`); if (c.autoDa) lagen.push(`${n}__auto${c.autoGedreht && T[`${n}__auto_gedreht`] ? '_gedreht' : ''}`);
     const setze = () => { const html = lagen.filter(x => T[x]).map(x => { const r = T[x].rand; return `<img class="teil da" data-k="${x}" alt="" src="${url(x)}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${(r[2] - r[0]) * 100}%;height:${(r[3] - r[1]) * 100}%">`; }).join(''); einarbeiten(e.lagen, html); };
     if (n === this._bildname) { if (this._bildDa === n) setze(); return; }
     this._bildname = n; const neu = e.gruende.find(i => !i.classList.contains('da')) || e.gruende[0]; neu.src = url(n); neu.decode().catch(() => { }).then(() => { if (!this._da || this._bildname !== n) return; for (const i of e.gruende) i.classList.toggle('da', i === neu); this._bildDa = n; this._zeichne(); });

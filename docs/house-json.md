@@ -22,6 +22,7 @@ One file describes the house. The card, the workshop and the Blender scripts all
 | `nachfragen` | Optional list of buttons that need a second tap after 0.6 to 5 seconds: `alle_zu` (close all blinds), `alle_auf` (open all). Default: none |
 | `fensterlicht` | Windows that light up on the exterior image: `id`, `fenster`, `ort` of the light, `lampen` that switch it, optional `rollo` that hides it and `staerke` |
 | `geraete` | Entities of the pages: lock, camera, smoke alarm, persons, console, weather, sun, power, price, car battery, car position, wallbox, vacuum |
+| `fahrzeug` | Optional, for a car that reports more than its position: `kompass` and `offen`, see below |
 | `kameraziele` | One per level under the level's `id`, plus places to fly to with a `name`: `stock`, `ziel`, `dreh` and `neig` in degrees, `abstand`, optional `symbol`. The side panel shows the lamps and `dinge` of the room that `ziel` lies in |
 | `aussenkamera` | Camera of the exterior images: `ort`, `ziel`, `brennweite`, `sensor`, `breite`, `hoehe` |
 | `schilder` | Points on the exterior image for the lock and car labels |
@@ -47,6 +48,13 @@ One file describes the house. The card, the workshop and the Blender scripts all
 Up to 12 buttons per level are always visible. With more, the overview shows lamps, active devices and those with `immer`, the rest appears per room or filter (`VIEL` in `dinge.js`).
 
 **`symbol`** of a camera target: a name from `S` in `quelle/gestaltung.js`, for example `tv`, `wasch`, `auto`, `lampe`, `thermo`, `stecker`, `spiel`, `tor`. Without it, `fernseher` gets the TV, `waschmaschine` the washing machine and everything else a camera. The target with the ID `fernseher` also shows the game console, if there is one.
+
+**`fahrzeug`:** what a connected car (Tesla, for example) can add to the start screen.
+
+- `kompass`: the heading in degrees the car reports when it is parked as in the normal exterior image. Needs a `device_tracker` in `geraete.auto` with the attribute `heading`. If the heading is more than 90° off, the picture with the car the other way round is shown (`…__auto_gedreht`, rendered along with `auto`). To find the number, let the user say which way the car is parked right now and read `heading`. Confirm with the history: if the last gear before parking was reverse, it was backed in.
+- `offen`: list of `entitaet` and `name` for doors, windows, trunk and hood (`binary_sensor` or `cover`). If one is open, the label on start turns red and names it, and so does the energy page. Nothing gets opened from here.
+
+A page with a rotatable 3D car is in [`examples/car-page`](../examples/car-page/README.md).
 
 **`geraete`:** leave out what doesn't exist, nothing else to do. Its notices, labels, cards and buttons disappear, and so does a page that would be empty.
 

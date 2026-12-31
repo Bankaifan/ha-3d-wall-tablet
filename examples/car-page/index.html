@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Car check</title>
+<style>body{margin:0;background:#12171a;color:#e8ecea;font:20px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:1fr 320px;height:100vh}canvas{width:100%;height:100vh;display:block}form{padding:20px;overflow:auto}label{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}input[type=range]{width:150px}h1{font-size:24px;margin:0 0 8px}</style>
+<canvas></canvas><form><h1>Car check</h1><p id="stand">Loading …</p></form>
+<script type="module">
+// Prüfseite: zeigt das gepackte Modell und bewegt jedes Teil. ?ziel=ordner/ mit den drei Dateien aus auto_packen.py
+import {Auto3D} from './auto3d.js';
+const ziel = new URLSearchParams(location.search).get('ziel') || 'ziel/', f = document.forms[0], z = {offen: {}, glut: {}};
+const auto = window.auto = new Auto3D(document.querySelector('canvas'), {lade: async n => { const r = await fetch(ziel + n); if (!r.ok) throw new Error(n + ' ' + r.status); return new Blob([await r.arrayBuffer()], {type: n === 'auto_netz' ? '' : 'image/webp'}); }});
+const feld = (name, art, tu) => { const l = document.createElement('label'), i = document.createElement('input'); l.append(name, i); i.type = art; i.max = 1; i.step = .01; i.value = 0; i.oninput = () => { tu(art === 'range' ? +i.value : i.checked); auto.setze(z, true); }; f.append(l); };
+auto.bereit.then(() => {
+  document.getElementById('stand').textContent = 'Drag to rotate, scroll or pinch to zoom.';
+  for (const t of new Set(auto._netz.teile.slice(1).map(t => t.name))) t === 'kabel' ? feld(t, 'checkbox', v => { z.kabel = v; }) : feld(t, 'range', v => { z.offen[t] = v; });
+  for (const [n, k] of [['headlights', 'licht'], ['brake light', 'bremse'], ['indicator left', 'blinkL'], ['indicator right', 'blinkR']]) feld(n, 'checkbox', v => { z[k] = +v; });
+  for (const [n, g] of [['seat left', [7]], ['seat right', [8]], ['wheels', [13, 14, 15, 16]], ['windows', [19, 20]]]) feld(n, 'checkbox', v => { for (const i of g) z.glut[i] = v ? [1, .35, .05, 1] : null; });
+}, e => { document.getElementById('stand').textContent = 'Failed: ' + e.message; });
+</script></html>

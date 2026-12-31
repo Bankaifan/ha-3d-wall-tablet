@@ -96,6 +96,9 @@
   {"id": "schlafzimmer", "fenster": "schlafzimmer", "ort": [2, 3.4, 4.8], "lampen": ["light.schlafzimmer"], "rollo": "cover.schlafzimmer"},
   {"id": "bad", "fenster": "bad", "ort": [7.9, 1.5, 4.8], "staerke": 2.2, "lampen": ["light.bad"]}
  ],
+ "fahrzeug": {"kompass": 180, "offen": [
+  {"entitaet": "binary_sensor.auto_fahrertuer", "name": "Fahrertür"},
+  {"entitaet": "cover.auto_kofferraum", "name": "Kofferraum"}]},
  "geraete": {
   "schloss": "lock.haustuer",
   "kamera": "camera.einfahrt",

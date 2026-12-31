@@ -80,6 +80,18 @@ def seiten_ohne_dienst(s):
     seite(s, 'raeume'); warte3d(s); tipp(s, 'f_fernseher'); warte3d(s); pruef(s.locator('[data-k="ko_tv"]').is_visible(), 'Konsole beim Fernseher'); tipp(s, 'f_heim'); warte3d(s); tipp(s, 'f_waschmaschine'); warte3d(s); tipp(s, 'f_heim'); warte3d(s); tippraum(s, 'wc'); tipp(s, 'leer'); pruef(rufe(s) == [], 'kein Dienst')
 
 @test
+def fahrzeug(s):
+    """Parkrichtung nach Kompass, offene Teile am Auto stehen auf der Startseite und bei Energie"""
+    lage = lambda: s.evaluate("[...karte.shadowRoot.querySelectorAll('.lagen img')].map(e=>e.dataset.k.split('__')[1]).filter(x=>x.startsWith('auto'))"); schild = lambda: s.locator('[data-k="sch_auto"]'); au = STATES['device_tracker.auto']['attributes']
+    seite(s, 'start'); s.wait_for_timeout(1200); pruef(lage() == ['auto'] and 'offen' not in (schild().get_attribute('class') or ''), f'wie im Bild: {lage()}')
+    for h, soll in ((0, 'auto_gedreht'), (350, 'auto_gedreht'), (100, 'auto'), (260, 'auto'), (80, 'auto_gedreht')): setze(s, {'device_tracker.auto': {'state': 'home', 'attributes': {**au, 'heading': h}}}); s.wait_for_timeout(80); pruef(lage() == [soll], f'Kompass {h}: {lage()}')
+    setze(s, {'device_tracker.auto': {'state': 'home', 'attributes': {'friendly_name': 'Auto'}}}); s.wait_for_timeout(80); pruef(lage() == ['auto_gedreht'], 'ohne Kompass bleibt die letzte Stellung'); setze(s, {'device_tracker.auto': {'state': 'not_home', 'attributes': au}}); s.wait_for_timeout(80); pruef(lage() == [], 'unterwegs steht keins da')
+    setze(s, {'device_tracker.auto': {'state': 'home', 'attributes': au}, 'cover.auto_kofferraum': {'state': 'open'}}); s.wait_for_timeout(80); pruef(schild().inner_text().strip() == 'Kofferraum offen' and 'offen' in schild().get_attribute('class'), 'Kofferraum steht im Schild')
+    setze(s, {'binary_sensor.auto_fahrertuer': {'state': 'on'}}); s.wait_for_timeout(80); pruef(schild().inner_text().strip() == '2 offen am Auto', 'zwei offen'); f = s.evaluate(LAYOUT); pruef(not f, f'Start: {f}'); seite(s, 'energie'); pruef('Fahrertür, Kofferraum offen' in s.locator('.autozeile').inner_text(), 'Energie nennt beide'); f = s.evaluate(LAYOUT); pruef(not f, f'Energie: {f}')
+    for z in ('unavailable', 'unknown'): setze(s, {'binary_sensor.auto_fahrertuer': {'state': z}, 'cover.auto_kofferraum': {'state': z}}); seite(s, 'start'); s.wait_for_timeout(80); pruef('offen' not in schild().inner_text(), z)
+    pruef(rufe(s) == [], 'kein Dienst')
+
+@test
 def aufschliessen(s):
     """2. Haustür: zwei getrennte Tipps, 0,6 bis 5 s"""
     seite(s, 'sicherheit'); s.wait_for_timeout(700); x, y = mitte(s, 'schloss'); klick = lambda: s.mouse.click(x, y)

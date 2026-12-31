@@ -1,0 +1,12 @@
+{
+ "drehen": 0,
+ "skala": 1,
+ "schieben": [0, 0, 0],
+ "teile": {"Door_Front_Left": "vl", "Door_Front_Right": "vr", "Door_Rear_Left": "hl", "Door_Rear_Right": "hr", "Hood": "frunk", "Trunk": "heck", "Charge_Flap": "klappe", "Charge_Cable": "kabel"},
+ "oeffnen": {"vl": [[0, 1, 0], -65], "vr": [[0, 1, 0], 65], "hl": [[0, 1, 0], -60], "hr": [[0, 1, 0], 60], "frunk": [[1, 0, 0], 45], "heck": [[1, 0, 0], -70], "klappe": [[0, 1, 0], -90]},
+ "lack": {"Paint": [0.6, 0.02, 0.02]},
+ "lampen": ["Lamp"],
+ "lampenglas": ["Lamp_Glass"],
+ "leuchten": {"Headlight": 0, "Taillight": 1, "Brake": 2, "Indicator_Left": 3, "Indicator_Right": 4, "Seat_Front_Left": 7, "Seat_Front_Right": 8, "Seat_Rear": "rueckbank", "Wheel": "rad", "Windshield": 19, "Rear_Window": 20},
+ "weglassen": ["License_Plate"]
+}
